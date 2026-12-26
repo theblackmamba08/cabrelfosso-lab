@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { demos } from "../demos/registry";
 import { experimentParams, findPage, publishedPages, publishedPaths, sectionParams } from "./published";
 
-const [projectile, cradle, threeSat, refraction, number, lens, pi] = demos;
+const [projectile, cradle, threeSat, refraction, number, lens, pi, cholera] = demos;
 
-describe("pages publiées à l’étape L5", () => {
+describe("pages publiées à l’étape L6", () => {
   it("sont l’accueil, la Confidentialité, les catégories et leurs expériences", () => {
     expect(publishedPages).toEqual([
       { key: "home" },
@@ -18,10 +18,11 @@ describe("pages publiées à l’étape L5", () => {
       { key: "computing", demo: threeSat },
       { key: "computing", demo: number },
       { key: "computing", demo: pi },
+      { key: "computing", demo: cholera },
     ]);
   });
 
-  it("ont vingt-deux adresses", () => {
+  it("ont vingt-quatre adresses", () => {
     expect(publishedPaths()).toEqual([
       "/fr",
       "/en",
@@ -45,6 +46,8 @@ describe("pages publiées à l’étape L5", () => {
       "/en/computing/think-of-a-number",
       "/fr/informatique/calculer-pi",
       "/en/computing/estimating-pi",
+      "/fr/informatique/cholera-eau-ou-contact",
+      "/en/computing/cholera-water-or-contact",
     ]);
   });
 });
@@ -68,6 +71,7 @@ describe("paramètres statiques", () => {
       { section: "informatique", experiment: "transition-de-phase-3-sat" },
       { section: "informatique", experiment: "pensez-a-un-nombre" },
       { section: "informatique", experiment: "calculer-pi" },
+      { section: "informatique", experiment: "cholera-eau-ou-contact" },
     ]);
     expect(experimentParams("en")).toEqual([
       { section: "physics", experiment: "projectile" },
@@ -77,6 +81,7 @@ describe("paramètres statiques", () => {
       { section: "computing", experiment: "3-sat-phase-transition" },
       { section: "computing", experiment: "think-of-a-number" },
       { section: "computing", experiment: "estimating-pi" },
+      { section: "computing", experiment: "cholera-water-or-contact" },
     ]);
   });
 });

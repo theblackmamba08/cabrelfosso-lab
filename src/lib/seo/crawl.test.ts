@@ -6,7 +6,7 @@ const site = "https://lab.cabrelfosso.com";
 describe("sitemap", () => {
   const entries = sitemapEntries();
 
-  it("liste les vingt-deux adresses publiées, en URL absolues, et rien d’autre", () => {
+  it("liste les vingt-quatre adresses publiées, en URL absolues, et rien d’autre", () => {
     expect(entries.map((entry) => entry.url)).toEqual([
       `${site}/fr`,
       `${site}/en`,
@@ -30,6 +30,8 @@ describe("sitemap", () => {
       `${site}/en/computing/think-of-a-number`,
       `${site}/fr/informatique/calculer-pi`,
       `${site}/en/computing/estimating-pi`,
+      `${site}/fr/informatique/cholera-eau-ou-contact`,
+      `${site}/en/computing/cholera-water-or-contact`,
     ]);
   });
 
