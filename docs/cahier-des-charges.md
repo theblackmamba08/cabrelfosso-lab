@@ -1,6 +1,6 @@
 # Cahier des charges — le Labo de Cabrel FOSSO
 
-Version 1.1, du 28 novembre 2026 : étape L5, suite de la série « découverte » (annexe F) : la lentille convergente et π par le hasard ; L6 prévue (sections 3 et 8).
+Version 1.2, du 26 décembre 2026 : étape L6, « Choléra : l’eau ou le contact ? » (annexe G) ; loi d’Ohm et jeu de la vie repoussés après le 8 mars 2027 (sections 3 et 8).
 
 Rédigée par Claude dans le projet claude.ai « Labo », à partir de la version 0.1 (projet « Portfolio », 23 novembre 2026) et des réponses de Jospin du 24 novembre 2026. Les marqueurs TODO(Jospin) signalent une information encore manquante. Ce fichier est copié dans le dépôt `cabrelfosso-lab` sous `docs/cahier-des-charges.md` ; c’est cette copie qui fait foi.
 
@@ -37,7 +37,7 @@ Domaine : `lab.cabrelfosso.com`. Adresses en français et en anglais, sans barre
 | Physique | /fr/physique | /en/physics | L2 (annexe C.1) |
 | Informatique | /fr/informatique | /en/computing | L3 (annexe D.1) |
 | Une expérience de physique | /fr/physique/[nom] | /en/physics/[name] | L2 : `projectile` / `projectile` (annexe C.2) ; `pendule-de-newton` / `newtons-cradle` (annexe C.3) ; L4 : `refraction` / `refraction` (annexe E.2) ; L5 : `lentille-convergente` / `converging-lens` (annexe F.1) |
-| Une expérience d’informatique | /fr/informatique/[nom] | /en/computing/[name] | L3 : `transition-de-phase-3-sat` / `3-sat-phase-transition` (annexe D.3) ; L4 : `pensez-a-un-nombre` / `think-of-a-number` (annexe E.3) ; L5 : `calculer-pi` / `estimating-pi` (annexe F.2) |
+| Une expérience d’informatique | /fr/informatique/[nom] | /en/computing/[name] | L3 : `transition-de-phase-3-sat` / `3-sat-phase-transition` (annexe D.3) ; L4 : `pensez-a-un-nombre` / `think-of-a-number` (annexe E.3) ; L5 : `calculer-pi` / `estimating-pi` (annexe F.2) ; L6 : `cholera-eau-ou-contact` / `cholera-water-or-contact` (annexe G.1) |
 | Page 404 bilingue, sitemap.xml, robots.txt | | | L1 |
 
 Une page de catégorie n’apparaît qu’à partir de sa première expérience publiée. Une adresse non publiée répond 404.
@@ -79,9 +79,10 @@ Options écartées : page racine bilingue (un clic de plus, page pauvre indexée
 | Pensez à un nombre (recherche dichotomique) | Informatique | L4 | Nouvelle, série « découverte » (annexe E.3) |
 | La lentille convergente | Physique | L5 | Nouvelle, série « découverte » (annexe F.1) |
 | Calculer π avec le hasard (méthode de Monte-Carlo) | Informatique | L5 | Nouvelle, série « découverte » (annexe F.2) |
-| La loi d’Ohm | Physique | L6 | Nouvelle, série « découverte » (à rédiger) |
-| Le jeu de la vie | Informatique | L6 | Nouvelle, série « découverte » (à rédiger ; bouton Pause) |
-| IA explicable (ex-démo 4.3) : série temporelle jouet décomposée en niveau, tendance, calendrier ; volet « Expliquer coûte cher » sur le coût du calcul exact des valeurs de Shapley | Informatique | Après la série « découverte » (L6) | Prévue dans le cahier du portfolio (section 6) |
+| Choléra : l’eau ou le contact ? (épidémie simulée, estimation bayésienne) | Informatique | L6 | Nouvelle (annexe G) ; dépôt Python de référence `cholera-water-or-contact` |
+| La loi d’Ohm | Physique | Après le 8 mars 2027 | Nouvelle, série « découverte » (à rédiger) |
+| Le jeu de la vie | Informatique | Après le 8 mars 2027 | Nouvelle, série « découverte » (à rédiger ; bouton Pause) |
+| IA explicable (ex-démo 4.3) : série temporelle jouet décomposée en niveau, tendance, calendrier ; volet « Expliquer coûte cher » sur le coût du calcul exact des valeurs de Shapley | Informatique | Après L6 | Prévue dans le cahier du portfolio (section 6) |
 | Vérifier ou trouver (exemple de prix au marché, en FCFA) | Informatique | Plus tard | Nouvelle |
 | De Chomsky à P et NP (lien avec Word Wizard) | Informatique | Plus tard | Nouvelle |
 | Autres expériences de physique, du lycée puis du supérieur | Physique | Plus tard | |
@@ -186,9 +187,9 @@ Le même que pour le portfolio (section 13 de son cahier) :
 | L2b. Déménagement, côté portfolio (terminée le 24 novembre 2026 : version du portfolio `f10afe9f` ; six redirections 308 mesurées par `curl` et par les tests `smoke` du portfolio) | Dans le dépôt du portfolio : redirections permanentes (308, que Google traite comme une 301) selon la table de la section 2, liens vers le Labo, lien du bandeau d’actualité, retrait du code des démos (section 15 du cahier du portfolio) |
 | L3. Transition de phase de 3-SAT (terminée le 25 novembre 2026 : version `42c36b41` ; contrôles de Jospin conformes : PageSpeed Insights mobile, durées de calcul sur téléphone, affichage de ∨ et ∧, sitemap de 14 adresses renvoyé à la Search Console) | Annexe D : page Informatique, expérience « Où se cachent les problèmes difficiles ? » (générateur, solveur DPLL, courbes, mode pas à pas, textes, sources), menu, accueil avec la section « Informatique » ; mise en ligne |
 | L4. Série « découverte » (terminée : mise en ligne le 25 novembre 2026, contrôlée en ligne par Claude ; contrôles de Jospin conformes le 28 novembre 2026 : PageSpeed Insights mobile, essai sur téléphone, sitemap de 18 adresses renvoyé à la Search Console) | Annexe E : la réfraction de la lumière (physique) et « Pensez à un nombre » (informatique), pages courtes et visuelles ; mise en ligne |
-| L5. Série « découverte », suite | Annexe F : la lentille convergente (physique) et « Calculer π avec le hasard » (informatique) ; mise en ligne |
-| L6. Série « découverte », fin | La loi d’Ohm et le jeu de la vie (annexe à rédiger) |
-| Ensuite | IA explicable, puis les autres expériences de la section 3 |
+| L5. Série « découverte », suite (mise en ligne le 28 novembre 2026 : version `6bc86ff4-497b-4006-9aee-333a145e433e`, précédente `2bb76098-69e8-4be5-b3a4-024bae6f0ad3` ; contrôlée en ligne par Claude ; contrôles de Jospin à confirmer) | Annexe F : la lentille convergente (physique) et « Calculer π avec le hasard » (informatique) ; mise en ligne |
+| L6. Choléra : l’eau ou le contact ? | Annexe G : épidémie simulée, choix d’une action, estimation bayésienne dans un Web Worker ; dépôt Python de référence ; mise en ligne |
+| Ensuite | IA explicable ; après le 8 mars 2027, la loi d’Ohm et le jeu de la vie, puis les autres expériences de la section 3 |
 
 ## 9. Checklist de recette
 
@@ -1465,6 +1466,291 @@ English:
 | Générateur pseudo-aléatoire, même suite pour une même graine | Annexe D.2 (xoshiro128++, `https://prng.di.unimi.it/`) |
 | Valeurs numériques de « À essayer » | Valeurs de contrôle ci-dessus |
 
+## Annexe G — Choléra : l’eau ou le contact ? (étape L6)
+
+Décidée par Jospin le 26 décembre 2026 : première expérience sur les épidémies, avant la loi d’Ohm et le jeu de la vie. Modèle, paramètres et textes rédigés par Claude (choix délégués par Jospin) ; sources vérifiées le 26 décembre 2026. Les textes sont repris mot pour mot ; seule la typographie des espaces est appliquée dans le code.
+
+### G.0 Carte et fil d’Ariane
+
+- Carte (accueil, section « Informatique », et page Informatique, après « Calculer π avec le hasard ») : titre « Choléra : l’eau ou le contact ? » ; texte « Une épidémie simulée commence. Traiter l’eau ou réduire les contacts ? Décidez, puis découvrez ce que les chiffres cachaient. » ; lien « Ouvrir l’expérience »
+  - EN card: title “Cholera: water or contact?”; text “A simulated outbreak begins. Treat the water or reduce contact? Decide, then find out what the numbers were hiding.”; link “Open the experiment”
+- Fil d’Ariane : Le Labo › Informatique › Choléra : l’eau ou le contact ? / The Lab › Computing › Cholera: water or contact?
+- La description de la page Informatique ne change pas.
+
+### G.1 Choléra : l’eau ou le contact ? — /fr/informatique/cholera-eau-ou-contact · /en/computing/cholera-water-or-contact
+
+#### Choléra : modèle et conventions
+
+Implantation de référence : dépôt Python `cholera-water-or-contact` (mêmes formules, même ordre des opérations, même hasard). En cas de doute, ce dépôt précise la présente annexe.
+
+**Modèle** : SIWR adimensionné de Tien et Earn (2010, équation 2), sans naissances ni décès. s, i : parts de la population réceptive et infectée ; w : quantité de bactéries dans l’eau, mise à l’échelle ; temps en jours.
+
+- ds/dt = −(β_I i + β_W w) s ; di/dt = (β_I i + β_W w) s − γ i ; dw/dt = ξ (i − w).
+- État initial : s = 1 − i₀ ; i = i₀ ; w = 0.
+- Résolution : Runge-Kutta d’ordre 4, pas h = 0,5 jour, 14 pas par semaine. Nouvelles infections d’une semaine = s au début − s à la fin.
+- γ = 0,25 par jour. R₀ = (β_I + β_W) / γ. Part de l’eau : p = β_W / (β_I + β_W).
+
+| Paramètre | Épidémie « eau » (`water`) | Épidémie « contact » (`contact`) |
+| --- | --- | --- |
+| β_I (par jour) | 0,05 | 0,303 |
+| β_W (par jour) | 0,40 | 0,05 |
+| ξ (par jour) | 0,25 | 0,70 |
+| i₀, quartier A | 1,0 × 10⁻⁴ | 3,05 × 10⁻⁵ |
+| Part déclarée ρ | 0,10 | 0,141 |
+
+Valeurs illustratives, choisies pour que les deux courbes se ressemblent. Deux quartiers de 100 000 habitants, sans échanges ; i₀ du quartier B = 0,6 × i₀ du quartier A.
+
+**Actions**, à partir de la semaine 10 (indice 9) : `water` : β_W × 0,2 dans A et B ; `contact` : β_I × 0,2 dans A et B ; `compare` : β_W × 0,2 dans A seulement ; `none` : aucune.
+
+**Hasard** : générateur de l’annexe D.2, clé = graine × 2³² + 3 × 2²⁴ + usage × 2⁸ + étape. Usage 0 : épidémie cachée ; 1 : cas du quartier A ; 2 : cas du quartier B ; 3 : estimation. Étape : indice de la semaine (0 à 12) pour les usages 1 et 2 ; nombre de semaines observées (9 ou 13) pour l’usage 3 ; 0 pour l’usage 0. Nombre uniforme : u = (r + 0,5) / 2³².
+
+- Épidémie cachée : `water` si u < 0,5, sinon `contact`.
+- Cas déclarés d’une semaine : m = ρ × 100 000 × nouvelles infections ; g = (somme de 20 termes −ln u) / 20 ; puis tirage de Poisson de moyenne m g : on compte combien de fois on peut ajouter −ln u à un total avant qu’il atteigne m g (un premier terme est tiré avant de compter). C’est une loi binomiale négative de moyenne m et de paramètre k = 20.
+
+**Estimation** : inconnues, dans cet ordre : R₀ ; p ; ln ξ ; ln i₀ (A) ; ln ρ ; ln i₀ (B). A priori uniforme dans la boîte 1 à 4 ; 0 à 1 ; ln 0,03 à ln 3 ; ln 10⁻⁷ à ln 10⁻³ ; ln 0,01 à 0 ; ln 10⁻⁷ à ln 10⁻³ (bornes exclues). Connus : γ, l’effet de l’action, k.
+
+- Log-vraisemblance d’une semaine : y ln(m / (m + k)) − k ln(1 + m / k) ; somme sur les semaines, quartier A puis quartier B.
+- Marche d’ensemble de Goodman et Weare (2010) : 6 000 tirages dans la boîte (6 nombres chacun, dans l’ordre) ; les 60 meilleurs, par log-densité décroissante (tri stable), sont les marcheurs de départ. Puis 6 000 tours ; à chaque tour, pour chaque marcheur a de 0 à 59 : partenaire b = (30 si a < 30, sinon 0) + ⌊30 u⌋ ; z = (1 + u′)² / 2 ; proposition x_b + z (x_a − x_b) ; acceptée si ln u″ < 5 ln z + (log-densité proposée − actuelle). u″ est tiré même si la proposition sort de la boîte.
+- On jette 2 000 tours, puis on garde tous les marcheurs un tour sur dix (24 000 valeurs). Intervalle à 90 % : valeurs triées de rangs ⌊0,05 n⌋ et ⌊0,95 n⌋ ; médiane : rang ⌊0,5 n⌋.
+- Deux estimations par décision : « avant » (9 semaines, action `none`) et « après » (13 semaines, action choisie).
+
+**Exécution** : rien n’est estimé au chargement. Le bouton lance les deux estimations dans un Web Worker, avec progression affichée et bouton « Arrêter » (termine le Worker). Réglages désactivés pendant un calcul. Annonce `aria-live="polite"` à la fin ou à l’arrêt seulement. Objectif sur le téléphone de Jospin : 15 s au plus (à mesurer).
+
+**Affichage** : pourcentages arrondis à l’entier ; nombres de cas entiers, avec séparateur de milliers. L’épidémie cachée n’apparaît nulle part (texte, attribut, annonce) avant le clic sur « Révéler ».
+
+**Figures** : SVG, graphique de cas par semaine (axe horizontal : semaine ; vertical : cas déclarés, à partir de 0) ; quartier A : trait plein et disques ; quartier B : tirets et carrés ; trait vertical pointillé entre les semaines 9 et 10. Intervalles : deux barres horizontales sur une échelle de 0 à 100 %, médiane marquée, valeurs écrites. Épidémies jumelles : « eau » trait plein et disques, « contact » tirets et carrés. Jamais la couleur seule. Aucune animation.
+
+#### Choléra — français
+
+- **Titre de l’onglet** : Choléra : l’eau ou le contact ? — Le Labo
+- **Description** : Simulation interactive d’une épidémie de choléra : agissez sur l’eau ou sur les contacts, et voyez ce que les données permettent vraiment de savoir.
+- **Titre de la page** : Choléra : l’eau ou le contact ?
+- **Sous-titre** : Deux épidémies presque identiques, deux réponses opposées
+- **Introduction** : Le choléra se transmet surtout par l’eau et les aliments contaminés. Les modèles distinguent aussi une voie plus directe, de personne à personne, appelée ici « contact ». Deux épidémies peuvent donner presque la même courbe et demander des actions différentes. À vous de décider, sans savoir laquelle vous avez devant vous.
+- **Avertissement** : Données simulées. Cette expérience ne prévoit aucune épidémie réelle et ne remplace pas l’avis des autorités sanitaires.
+- **Mention** : Niveau : TODO(Jospin): niveau. (masquée tant qu’il manque)
+
+**Décidez**
+
+- Situation : Vous suivez deux quartiers de 100 000 habitants depuis 9 semaines. Le choléra progresse dans les deux. Passe-t-il surtout par l’eau, ou surtout par contact ? Vous ne le savez pas.
+- Question : Que faites-vous à partir de la semaine 10 ?
+- Choix : Traiter l’eau dans les deux quartiers · Réduire les contacts dans les deux quartiers · Traiter l’eau dans le quartier A seulement, pour comparer
+- Aide des choix : Dans cette simulation, une action supprime 80 % de la transmission qu’elle vise.
+- Graine : étiquette « Graine du hasard » ; aide « Même graine, même épidémie : vous pouvez refaire exactement la même expérience. » ; erreur « Entrez un nombre entier de 1 à 999 999. »
+- Boutons : Voir les 4 semaines suivantes · Arrêter · Nouvelle épidémie
+- État : Calcul en cours : {pourcentage} % · Calcul arrêté. · Calcul terminé.
+- Figure : titre « Cas déclarés par semaine » ; axe horizontal « Semaine » ; axe vertical « Cas déclarés »
+- Légende : Quartier A · Quartier B · Début de l’action
+- Résumé de la figure : « Semaine {semaine} : {a} cas déclarés dans le quartier A, {b} dans le quartier B. »
+
+**Que savez-vous maintenant ?**
+
+- Avant le premier calcul : Faites un choix pour voir ce que les données vous apprennent.
+- Titre des barres : Part de l’eau dans la transmission, estimée à partir des cas
+- Barres : Avant votre décision (9 semaines) · Après votre décision (13 semaines)
+- Valeur : entre {bas} % et {haut} %, valeur centrale {milieu} %
+- Explication : Chaque barre est un intervalle à 90 % : d’après le modèle, la vraie part a 90 chances sur 100 de s’y trouver.
+- Cas pendant l’action : Cas déclarés de la semaine 10 à la semaine 13 : {a} dans le quartier A, {b} dans le quartier B.
+- Bouton : Révéler l’épidémie
+- Révélation « eau » : C’était l’épidémie « eau » : 89 % de la transmission passait par l’eau.
+- Révélation « contact » : C’était l’épidémie « contact » : 14 % seulement de la transmission passait par l’eau.
+- Tableau : titre « En moyenne, pour cette épidémie, de la semaine 10 à la semaine 13 » ; colonnes « Décision » et « Cas déclarés, deux quartiers » ; lignes : Aucune action · Traiter l’eau dans les deux quartiers · Réduire les contacts dans les deux quartiers · Traiter l’eau dans le quartier A seulement
+
+**Deux épidémies jumelles**
+
+- Introduction : Voici les deux épidémies possibles, sans le hasard des déclarations, dans le quartier A. Choisissez une action, à partir de la semaine 10.
+- Réglage : étiquette « Action » ; choix : Aucune · Traiter l’eau · Réduire les contacts
+- Légende : Épidémie « eau » · Épidémie « contact »
+- Résumé : « Sur 30 semaines, il reste {eau} % des cas dans l’épidémie « eau » et {contact} % dans l’épidémie « contact ». »
+- Résumé sans action : Sans action, l’écart entre les deux courbes ne dépasse jamais 2,2 % du pic.
+
+**Ce que montrent 100 épidémies simulées**
+
+- Introduction : Une seule épidémie ne prouve rien. J’ai donc refait l’estimation sur 100 jeux de données pour chaque épidémie. Le tableau donne les bornes médianes de l’intervalle à 90 % pour la part de l’eau.
+- Colonnes : Ce que l’on observe · Épidémie « eau » (vraie part : 89 %) · Épidémie « contact » (vraie part : 14 %)
+
+| Ce que l’on observe | Épidémie « eau » (vraie part : 89 %) | Épidémie « contact » (vraie part : 14 %) |
+| --- | --- | --- |
+| Les 9 premières semaines | 10 à 97 % | 9 à 97 % |
+| 13 semaines, sans rien faire | 9 à 97 % | 8 à 96 % |
+| Toute l’épidémie (30 semaines), sans rien faire | 12 à 98 % | 6 à 96 % |
+| 13 semaines, eau traitée dans les deux quartiers | 66 à 98 % | 7 à 55 % |
+| 13 semaines, contacts réduits dans les deux quartiers | 76 à 97 % | 7 à 28 % |
+| 13 semaines, eau traitée dans un seul quartier | 69 à 98 % | 10 à 49 % |
+
+- Conclusion : attendre n’apprend presque rien ; agir renseigne, même quand l’action échoue. Comparer deux quartiers n’apporte ici qu’un petit gain. Selon les lignes, l’intervalle contient la vraie part pour 77 à 100 jeux de données sur 100 : une estimation peut donc se tromper, surtout quand la vraie part est loin de ce qui semblait probable au départ.
+
+**Comment ça marche ?**
+
+- Le modèle suit trois quantités : la part des personnes réceptives, la part des personnes infectées, et la quantité de bactéries dans l’eau. Une personne infectée le reste 4 jours en moyenne.
+- Au début, les cas croissent à une vitesse λ qui vérifie λ + γ = β_I + β_W ξ / (ξ + λ). β_I mesure la transmission par contact, β_W la transmission par l’eau, γ la vitesse de guérison et ξ la vitesse de disparition des bactéries dans l’eau.
+- C’est une seule équation pour plusieurs inconnues. Une forte transmission par l’eau et une forte transmission par contact peuvent donner la même croissance : la courbe seule ne permet pas de trancher.
+- Une action change un seul terme de l’équation. Si l’on réduit de 80 % la transmission par l’eau, l’épidémie « eau » recule, alors que l’épidémie « contact » continue de croître. C’est cette réponse qui renseigne.
+- Pour estimer la part de l’eau, l’ordinateur essaie des centaines de milliers de combinaisons de paramètres et garde surtout celles qui reproduisent bien les cas observés. C’est une estimation bayésienne, par une méthode de Monte-Carlo.
+
+**Hypothèses** : Les habitants d’un quartier se mélangent uniformément, et les deux quartiers n’ont pas d’échanges. Les aliments contaminés ne sont pas représentés à part. Personne n’est immunisé ni vacciné au départ. La pluie, les saisons et les changements de comportement ne sont pas représentés. L’effet de l’action et la durée de l’infection sont supposés connus. Les paramètres sont choisis pour l’exemple ; ils ne décrivent pas une épidémie réelle.
+
+**À essayer** (explication repliable « Voir l’explication »)
+
+1. Avec la graine 2026, traitez l’eau dans les deux quartiers. Que devient l’intervalle ? — Explication : il passe de 6 à 96 % avant la décision, à 67 à 94 % après. En agissant, vous avez aussi mesuré.
+2. Gardez la graine 2026, mais réduisez les contacts. Était-ce un bon choix ? — Explication : non, les cas continuent d’augmenter. Mais l’intervalle se resserre quand même, de 78 à 99 % : une action qui échoue renseigne aussi sur la cause.
+3. Traiter l’eau dans un seul quartier donne-t-il une bien meilleure estimation ? — Explication : non, seulement un peu, et le quartier B paie cette comparaison. Dans l’épidémie « eau », on compte en moyenne 2 851 cas déclarés de la semaine 10 à la semaine 13, contre 324 si l’on traite les deux quartiers. En situation réelle, l’eau potable est due à tous : comparer n’a de sens que si l’on ne peut pas tout traiter le même jour.
+4. À Londres, en 1854, on a retiré la poignée d’une pompe et le choléra a reculé. Est-ce une preuve ? — Explication : pas à elle seule. Un exposé lu en 1867 montre que les cas mortels diminuaient déjà depuis plusieurs jours quand la pompe a été fermée. Une baisse après une action peut avoir une autre cause ; notre modèle, lui, suppose que rien d’autre ne change.
+
+#### Choléra — English
+
+- **Tab title**: Cholera: water or contact? — The Lab
+- **Description**: Interactive simulation of a cholera outbreak: act on water or on contact, and see what the data can really tell you.
+- **Page heading**: Cholera: water or contact?
+- **Subtitle**: Two nearly identical outbreaks, two opposite responses
+- **Intro**: Cholera spreads mainly through contaminated water and food. Models also distinguish a more direct, person-to-person route, called “contact” here. Two outbreaks can produce almost the same curve and still call for different actions. You have to decide without knowing which one you are facing.
+- **Notice**: Simulated data. This experiment does not forecast any real outbreak and is no substitute for advice from health authorities.
+- **Note**: Level: TODO(Jospin): level. (hidden while missing)
+
+**Decide**
+
+- Situation: You have been following two districts of 100,000 people for 9 weeks. Cholera is spreading in both. Is it mostly through water, or mostly through contact? You don’t know.
+- Question: What do you do from week 10 onwards?
+- Choices: Treat the water in both districts · Reduce contact in both districts · Treat the water in district A only, to compare
+- Help for the choices: In this simulation, an action removes 80% of the transmission it targets.
+- Seed: label “Random seed”; help “Same seed, same outbreak: you can rerun exactly the same experiment.”; error “Enter a whole number from 1 to 999,999.”
+- Buttons: See the next 4 weeks · Stop · New outbreak
+- Status: Calculating: {percent}% · Calculation stopped. · Calculation complete.
+- Figure: title “Reported cases per week”; horizontal axis “Week”; vertical axis “Reported cases”
+- Legend: District A · District B · Start of the action
+- Text summary of the figure: “Week {week}: {a} reported cases in district A, {b} in district B.”
+
+**What do you know now?**
+
+- Before the first calculation: Make a choice to see what the data can tell you.
+- Heading of the bars: Share of transmission through water, estimated from the cases
+- Bars: Before your decision (9 weeks) · After your decision (13 weeks)
+- Value: between {low}% and {high}%, central value {middle}%
+- Explanation: Each bar is a 90% interval: according to the model, there is a 90% chance that the true share lies inside it.
+- Cases during the action: Reported cases from week 10 to week 13: {a} in district A, {b} in district B.
+- Button: Reveal the outbreak
+- Reveal “water”: This was the “water” outbreak: 89% of transmission went through water.
+- Reveal “contact”: This was the “contact” outbreak: only 14% of transmission went through water.
+- Table: title “On average, for this outbreak, from week 10 to week 13”; columns “Decision” and “Reported cases, both districts”; rows: No action · Treat the water in both districts · Reduce contact in both districts · Treat the water in district A only
+
+**Twin outbreaks**
+
+- Intro: Here are the two possible outbreaks in district A, without the randomness of reporting. Choose an action, starting in week 10.
+- Control: label “Action”; choices: None · Treat the water · Reduce contact
+- Legend: “Water” outbreak · “Contact” outbreak
+- Summary: “Over 30 weeks, {water}% of the cases remain in the “water” outbreak and {contact}% in the “contact” outbreak.”
+- Summary without action: Without action, the gap between the two curves never exceeds 2.2% of the peak.
+
+**What 100 simulated outbreaks show**
+
+- Intro: A single outbreak proves nothing, so I repeated the estimate on 100 data sets for each outbreak. The table gives the median bounds of the 90% interval for the share of water.
+- Columns: What is observed · “Water” outbreak (true share: 89%) · “Contact” outbreak (true share: 14%)
+
+| What is observed | “Water” outbreak (true share: 89%) | “Contact” outbreak (true share: 14%) |
+| --- | --- | --- |
+| The first 9 weeks | 10–97% | 9–97% |
+| 13 weeks, doing nothing | 9–97% | 8–96% |
+| The whole outbreak (30 weeks), doing nothing | 12–98% | 6–96% |
+| 13 weeks, water treated in both districts | 66–98% | 7–55% |
+| 13 weeks, contact reduced in both districts | 76–97% | 7–28% |
+| 13 weeks, water treated in one district only | 69–98% | 10–49% |
+
+- Conclusion: waiting teaches almost nothing; acting does, even when the action fails. Comparing two districts brings only a small gain here. Depending on the row, the interval contains the true share for 77 to 100 data sets out of 100, so an estimate can be wrong, especially when the true share is far from what seemed likely at the start.
+
+**How does it work?**
+
+- The model follows three quantities: the share of people who can still be infected, the share who are infected, and the amount of bacteria in the water. An infection lasts 4 days on average.
+- Early on, cases grow at a rate λ given by λ + γ = β_I + β_W ξ / (ξ + λ). β_I measures transmission through contact, β_W transmission through water, γ the recovery rate, and ξ how fast bacteria disappear from the water.
+- That is one equation for several unknowns. Strong transmission through water and strong transmission through contact can produce the same growth, so the curve alone cannot settle the question.
+- An action changes a single term in the equation. If transmission through water falls by 80%, the “water” outbreak shrinks, while the “contact” outbreak keeps growing. That response is what tells them apart.
+- To estimate the share of water, the computer tries hundreds of thousands of parameter combinations and mostly keeps those that reproduce the observed cases well. This is Bayesian estimation, using a Monte Carlo method.
+
+**Assumptions**: People within a district mix evenly, and the two districts do not mix with each other. Contaminated food is not modelled separately. Nobody is immune or vaccinated at the start. Rain, seasons and changes in behaviour are left out. The effect of the action and the length of an infection are assumed to be known. The parameters are chosen for illustration; they do not describe a real outbreak.
+
+**Try this** (collapsible “Show the explanation”)
+
+1. With seed 2026, treat the water in both districts. What happens to the interval? — Explanation: it goes from 6–96% before the decision to 67–94% afterwards. By acting, you have also measured something.
+2. Keep seed 2026, but reduce contact instead. Was that a good choice? — Explanation: no, cases keep rising. But the interval still narrows, to 78–99%: an action that fails also tells you something about the cause.
+3. Does treating the water in only one district give a much better estimate? — Explanation: no, only slightly better, and district B pays for the comparison. In the “water” outbreak, there are on average 2,851 reported cases from week 10 to week 13, against 324 if both districts are treated. In real life, everyone is entitled to safe water: comparing only makes sense if you cannot treat everything on the same day.
+4. In London in 1854, the handle of a pump was removed and cholera declined. Is that proof? — Explanation: not on its own. A paper read in 1867 shows that fatal cases had already been falling for several days when the pump was closed. A decline after an action can have another cause; our model assumes that nothing else changes.
+
+#### Valeurs de contrôle du choléra (calculées le 26 décembre 2026)
+
+Calculées par Claude deux fois : dépôt Python de référence, puis version TypeScript écrite à part. Cas observés identiques ; estimations égales à 9 décimales. Tolérance des tests : 10⁻⁶ pour les estimations, 10⁻⁴ pour les cas moyens (les fonctions exp et ln peuvent différer au dernier chiffre d’un moteur JavaScript à l’autre).
+
+**Hasard**, trois premières sorties r : graine 2026, usage 0, étape 0 : 1236920141 ; 1090886965 ; 1617916226. Graine 2026, usage 1, étape 8 : 2418627429 ; 2964620411 ; 1883838946. Graine 1, usage 3, étape 9 : 2011354738 ; 2856653757 ; 3144738588.
+
+**Épidémie cachée** : « eau » pour les graines 1, 4, 7, 8 et 2026 ; « contact » pour les graines 2, 3, 5, 6, 9, 10, 11 et 12.
+
+**Modèle**
+
+| Épidémie | R₀ | p | λ (par jour) | λ avec β_W × 0,2 |
+| --- | --- | --- | --- | --- |
+| eau | 1,800000 | 0,888889 | 0,092214 | −0,081386 |
+| contact | 1,412000 | 0,141643 | 0,096919 | 0,062184 |
+
+**Cas moyens** (sans le hasard des déclarations), semaines 10 à 13, et part des cas du quartier A qui reste sur 30 semaines
+
+| Épidémie | Action | Quartier A | Quartier B | Total affiché | Part restante en A |
+| --- | --- | --- | --- | --- | --- |
+| water | none | 3327,826144 | 2655,474027 | 5 983 | 1,000000 |
+| water | water | 195,141333 | 129,231250 | 324 | 0,112275 |
+| water | contact | 2504,847493 | 1899,749177 | 4 405 | 0,911925 |
+| water | compare | 195,141333 | 2655,474027 | 2 851 | 0,112275 |
+| contact | none | 3394,494450 | 2757,510748 | 6 152 | 1,000000 |
+| contact | water | 2080,502807 | 1589,852029 | 3 670 | 0,740633 |
+| contact | contact | 128,204131 | 83,953536 | 212 | 0,098833 |
+| contact | compare | 2080,502807 | 2757,510748 | 4 838 | 0,740633 |
+
+Cas moyens du quartier A sans action, semaines 1, 9, 13 et 30 : eau 1,572462 ; 277,010437 ; 1133,868476 ; 0,298731 ; contact 1,401281 ; 279,004741 ; 1138,413243 ; 0,355662. Parts affichées pour les épidémies jumelles : traiter l’eau, 11 % et 74 % ; réduire les contacts, 91 % et 10 %.
+
+**Cas observés et estimations de la part de l’eau** (bornes à 5 %, 50 % et 95 %)
+
+| Épidémie | Graine | Semaines | Action | 5 % | 50 % | 95 % | Cas du quartier A | Cas du quartier B |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| water | 2026 | 9 | none | 0,058541865 | 0,599055271 | 0,960672080 | 0 ; 2 ; 5 ; 18 ; 20 ; 56 ; 41 ; 224 ; 266 | 2 ; 2 ; 3 ; 7 ; 5 ; 21 ; 47 ; 93 ; 187 |
+| water | 2026 | 13 | water | 0,673233884 | 0,784327769 | 0,942079940 | 0 ; 2 ; 5 ; 18 ; 20 ; 56 ; 41 ; 224 ; 266 ; 118 ; 44 ; 19 ; 16 | 2 ; 2 ; 3 ; 7 ; 5 ; 21 ; 47 ; 93 ; 187 ; 73 ; 35 ; 12 ; 11 |
+| water | 2026 | 13 | contact | 0,776861499 | 0,908008345 | 0,988763899 | 0 ; 2 ; 5 ; 18 ; 20 ; 56 ; 41 ; 224 ; 266 ; 522 ; 488 ; 631 ; 775 | 2 ; 2 ; 3 ; 7 ; 5 ; 21 ; 47 ; 93 ; 187 ; 300 ; 426 ; 693 ; 653 |
+| water | 2026 | 13 | compare | 0,725194680 | 0,840067932 | 0,980647553 | 0 ; 2 ; 5 ; 18 ; 20 ; 56 ; 41 ; 224 ; 266 ; 118 ; 44 ; 19 ; 16 | 2 ; 2 ; 3 ; 7 ; 5 ; 21 ; 47 ; 93 ; 187 ; 348 ; 560 ; 990 ; 994 |
+| contact | 2 | 9 | none | 0,099016095 | 0,691632255 | 0,966345321 | 0 ; 3 ; 4 ; 15 ; 13 ; 53 ; 77 ; 115 ; 295 | 1 ; 1 ; 2 ; 5 ; 16 ; 18 ; 74 ; 68 ; 164 |
+| contact | 2 | 13 | water | 0,039844522 | 0,219045629 | 0,514729539 | 0 ; 3 ; 4 ; 15 ; 13 ; 53 ; 77 ; 115 ; 295 ; 384 ; 445 ; 456 ; 652 | 1 ; 1 ; 2 ; 5 ; 16 ; 18 ; 74 ; 68 ; 164 ; 210 ; 404 ; 503 ; 591 |
+| contact | 2 | 13 | contact | 0,070512240 | 0,144515712 | 0,251351461 | 0 ; 3 ; 4 ; 15 ; 13 ; 53 ; 77 ; 115 ; 295 ; 86 ; 29 ; 6 ; 3 | 1 ; 1 ; 2 ; 5 ; 16 ; 18 ; 74 ; 68 ; 164 ; 42 ; 21 ; 8 ; 5 |
+| contact | 2 | 13 | compare | 0,145939142 | 0,284585891 | 0,544125916 | 0 ; 3 ; 4 ; 15 ; 13 ; 53 ; 77 ; 115 ; 295 ; 384 ; 445 ; 456 ; 652 | 1 ; 1 ; 2 ; 5 ; 16 ; 18 ; 74 ; 68 ; 164 ; 274 ; 607 ; 941 ; 1189 |
+
+#### Pour aller plus loin — choléra
+
+- J. H. Tien et D. J. D. Earn, « Multiple Transmission Pathways and Disease Dynamics in a Waterborne Pathogen Model », *Bulletin of Mathematical Biology*, vol. 72, p. 1506-1533, 2010 (en anglais) → `https://doi.org/10.1007/s11538-010-9507-6`
+- M. C. Eisenberg, S. L. Robertson et J. H. Tien, « Identifiability and estimation of multiple transmission pathways in cholera and waterborne disease », *Journal of Theoretical Biology*, vol. 324, p. 84-102, 2013 (en anglais) → `https://doi.org/10.1016/j.jtbi.2012.12.021`
+- C. Hameni Nkwayep, R. Glèlè Kakaï et S. Bowong, « Prediction and control of cholera outbreak: Study case of Cameroon », *Infectious Disease Modelling*, vol. 9, p. 892-925, 2024 (en anglais) → `https://doi.org/10.1016/j.idm.2024.04.009`
+- J. Goodman et J. Weare, « Ensemble samplers with affine invariance », *Communications in Applied Mathematics and Computational Science*, vol. 5, p. 65-80, 2010 (en anglais) → `https://doi.org/10.2140/camcos.2010.5.65`
+- « Remarks on the outbreak of cholera in Broad Street, Golden Square, London, 1854 », exposé lu le 6 mai 1867, *Transactions of the Epidemiological Society of London*, vol. 3, p. 99-104 (en anglais) → `https://johnsnow.matrix.msu.edu/work.php/id=15-78-82/`
+- Organisation mondiale de la Santé, « Choléra » → `https://www.who.int/fr/news-room/fact-sheets/detail/cholera`
+- Code de référence en Python : dépôt cholera-water-or-contact (en anglais) → `https://github.com/theblackmamba08/cholera-water-or-contact`
+
+English (same links, except the World Health Organization page):
+
+- J. H. Tien and D. J. D. Earn, “Multiple Transmission Pathways and Disease Dynamics in a Waterborne Pathogen Model”, *Bulletin of Mathematical Biology*, vol. 72, pp. 1506–1533, 2010
+- M. C. Eisenberg, S. L. Robertson and J. H. Tien, “Identifiability and estimation of multiple transmission pathways in cholera and waterborne disease”, *Journal of Theoretical Biology*, vol. 324, pp. 84–102, 2013
+- C. Hameni Nkwayep, R. Glèlè Kakaï and S. Bowong, “Prediction and control of cholera outbreak: Study case of Cameroon”, *Infectious Disease Modelling*, vol. 9, pp. 892–925, 2024
+- J. Goodman and J. Weare, “Ensemble samplers with affine invariance”, *Communications in Applied Mathematics and Computational Science*, vol. 5, pp. 65–80, 2010
+- “Remarks on the outbreak of cholera in Broad Street, Golden Square, London, 1854”, read on 6 May 1867, *Transactions of the Epidemiological Society of London*, vol. 3, pp. 99–104
+- World Health Organization, “Cholera” → `https://www.who.int/news-room/fact-sheets/detail/cholera`
+- Reference code in Python: cholera-water-or-contact repository
+
+**Affirmations et sources** (relecture, non affiché)
+
+| Affirmation de la page | Source |
+| --- | --- |
+| Équations SIWR, R₀, effet d’une eau rapide | Tien et Earn 2010 (texte intégral lu par un outil de résumé, le 26 décembre 2026 ; équations recontrôlées par comparaison avec le tutoriel d’Eisenberg, 2014) |
+| Équation de λ | Déduite du modèle (s = 1, solutions en e^(λt)) ; vérifiée par simulation dans le dépôt de référence |
+| Les cas seuls, avec du bruit, ne séparent pas bien les voies de transmission | Eisenberg et al. 2013 (résumé, PubMed) ; nos simulations |
+| Transmission par l’eau et les aliments contaminés | OMS, « Choléra » (consulté le 26 décembre 2026) |
+| Voie plus directe, de personne à personne | Tien et Earn 2010 ; Eisenberg et al. 2013 (l’OMS ne parle pas de contact direct : c’est une distinction des modèles) |
+| Durée d’infection de 4 jours (γ = 0,25) | Valeur fixée dans le tutoriel d’Eisenberg (2014) ; hypothèse du modèle |
+| Baisse avant la fermeture de la pompe, le 8 septembre 1854 | Exposé de 1867, tableau des cas mortels par jour. Auteur probable : le révérend H. Whitehead, non nommé sur la page consultée, donc non cité |
+| Résultats sur 100 épidémies simulées | Dépôt de référence, `results/study.json` |
+| Méthode de Monte-Carlo pour l’estimation | Goodman et Weare 2010 |
+
 ## Historique
 
 - Version 0.1 (23 novembre 2026) : décision du Labo ; publics ; adresses et table de correspondance ; expériences prévues ; stack statique sur Cloudflare Workers ; feuille de route L1 à L3 ; proposition pour la démo 3-SAT.
@@ -1478,3 +1764,4 @@ English:
 - Version 0.9 (25 novembre 2026) : étape L4, série « découverte » décidée par Jospin : la réfraction de la lumière et « Pensez à un nombre » (annexe E, sources vérifiées le 25 novembre 2026) ; description de la page Physique élargie (annexe C.1) ; l’IA explicable passe après L4 (sections 3 et 8).
 - Version 1.0 (28 novembre 2026) : clôture de L4 (mise en ligne le 25 novembre 2026, contrôles de Jospin conformes le 28 novembre 2026) ; écarts acceptés lors de la réalisation (annexe E.1).
 - Version 1.1 (28 novembre 2026) : étape L5, suite de la série « découverte » : la lentille convergente et « Calculer π avec le hasard » (annexe F, sources vérifiées le 28 novembre 2026) ; L6 prévue (loi d’Ohm, jeu de la vie) ; l’IA explicable passe après L6 (sections 3 et 8).
+- Version 1.2 (26 décembre 2026) : étape L6, « Choléra : l’eau ou le contact ? » (annexe G : modèle, textes, valeurs de contrôle calculées deux fois, sources vérifiées le 26 décembre 2026) ; identifiants de version de L5 ; loi d’Ohm et jeu de la vie repoussés après le 8 mars 2027 (sections 3 et 8).
