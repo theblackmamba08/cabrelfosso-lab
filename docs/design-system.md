@@ -167,6 +167,24 @@ Contrastes vérifiés par `src/design/contrast.test.ts`, dans les deux thèmes :
 - **Figures de carte** : une lentille, un objet et son image renversée ; un carré, un quart de disque, des
   points et des croix. Sans texte.
 
+## Choléra : l'eau ou le contact ? (étape L6)
+
+- **Graphique des cas** (`demos/cholera/line-chart.tsx`, `cases-figure.tsx`) : même repère que les
+  graphiques de 3-SAT (viewBox 560 × 300, texte de 22, 16 ou 13 unités). Axe horizontal des semaines (1 à 13,
+  toujours) ; axe vertical des cas déclarés à partir de 0, pas de 1, 2 ou 5 × 10ⁿ. Quartier A : `accent`, trait
+  plein et disques ; quartier B : `ink`, tirets et carrés. Trait vertical `ink-muted` pointillé fin entre les
+  semaines 9 et 10 (début de l'action), dans la légende. Jamais la couleur seule. Nom accessible : titre et une
+  phrase par semaine.
+- **Épidémies jumelles** (`twins-figure.tsx`) : même graphique sur 30 semaines ; « eau » comme le quartier A,
+  « contact » comme le quartier B. Résumé écrit sous la figure.
+- **Intervalles** (`interval-figure.tsx`) : une barre par estimation sur une échelle de 0 à 100 % ; piste
+  `line`, intervalle `accent-soft` bordé d'`accent`, médiane en trait `ink`. Valeurs écrites au-dessus de
+  chaque barre ; les barres sont `aria-hidden`.
+- **Avertissement** (« Données simulées ») : sous l'introduction, cadre `line` sur `surface`, `role="note"`.
+- **Choix** : boutons radio natifs dans un `fieldset` avec `legend`, cible de 44 px, couleur `accent`.
+- **Figure de carte** : une goutte (`accent-soft` bordée d'`accent`) et deux points reliés. Sans texte.
+- Aucune animation.
+
 ## Mouvement
 
 - Survols et apparitions : transitions courtes (0,6 s au plus). Dans une grille, les cartes

@@ -921,6 +921,193 @@ const fr = {
         },
       ],
     },
+    cholera: {
+      card: {
+        title: "Choléra : l’eau ou le contact ?",
+        text: "Une épidémie simulée commence. Traiter l’eau ou réduire les contacts ? Décidez, puis découvrez ce que les chiffres cachaient.",
+      },
+      metaTitle: "Choléra : l’eau ou le contact ? — Le Labo",
+      metaDescription:
+        "Simulation interactive d’une épidémie de choléra : agissez sur l’eau ou sur les contacts, et voyez ce que les données permettent vraiment de savoir.",
+      title: "Choléra : l’eau ou le contact ?",
+      subtitle: "Deux épidémies presque identiques, deux réponses opposées",
+      intro:
+        "Le choléra se transmet surtout par l’eau et les aliments contaminés. Les modèles distinguent aussi une voie plus directe, de personne à personne, appelée ici « contact ». Deux épidémies peuvent donner presque la même courbe et demander des actions différentes. À vous de décider, sans savoir laquelle vous avez devant vous.",
+      notice:
+        "Données simulées. Cette expérience ne prévoit aucune épidémie réelle et ne remplace pas l’avis des autorités sanitaires.",
+      decide: {
+        title: "Décidez",
+        situation:
+          "Vous suivez deux quartiers de 100 000 habitants depuis 9 semaines. Le choléra progresse dans les deux. Passe-t-il surtout par l’eau, ou surtout par contact ? Vous ne le savez pas.",
+        question: "Que faites-vous à partir de la semaine 10 ?",
+        choices: {
+          water: "Traiter l’eau dans les deux quartiers",
+          contact: "Réduire les contacts dans les deux quartiers",
+          compare: "Traiter l’eau dans le quartier A seulement, pour comparer",
+        },
+        help: "Dans cette simulation, une action supprime 80 % de la transmission qu’elle vise.",
+      },
+      seed: {
+        label: "Graine du hasard",
+        help: "Même graine, même épidémie : vous pouvez refaire exactement la même expérience.",
+        error: "Entrez un nombre entier de 1 à 999 999.",
+      },
+      buttons: {
+        run: "Voir les 4 semaines suivantes",
+        stop: "Arrêter",
+        next: "Nouvelle épidémie",
+      },
+      status: {
+        progress: "Calcul en cours : {pourcentage} %",
+        stopped: "Calcul arrêté.",
+        done: "Calcul terminé.",
+      },
+      figure: {
+        title: "Cas déclarés par semaine",
+        xAxis: "Semaine",
+        yAxis: "Cas déclarés",
+        legend: { a: "Quartier A", b: "Quartier B", action: "Début de l’action" },
+        summary: "Semaine {semaine} : {a} cas déclarés dans le quartier A, {b} dans le quartier B.",
+      },
+      know: {
+        title: "Que savez-vous maintenant ?",
+        empty: "Faites un choix pour voir ce que les données vous apprennent.",
+        bars: {
+          title: "Part de l’eau dans la transmission, estimée à partir des cas",
+          before: "Avant votre décision (9 semaines)",
+          after: "Après votre décision (13 semaines)",
+          value: "entre {bas} % et {haut} %, valeur centrale {milieu} %",
+        },
+        explanation:
+          "Chaque barre est un intervalle à 90 % : d’après le modèle, la vraie part a 90 chances sur 100 de s’y trouver.",
+        during: "Cas déclarés de la semaine 10 à la semaine 13 : {a} dans le quartier A, {b} dans le quartier B.",
+        reveal: "Révéler l’épidémie",
+        revealed: {
+          water: "C’était l’épidémie « eau » : 89 % de la transmission passait par l’eau.",
+          contact: "C’était l’épidémie « contact » : 14 % seulement de la transmission passait par l’eau.",
+        },
+        table: {
+          caption: "En moyenne, pour cette épidémie, de la semaine 10 à la semaine 13",
+          decision: "Décision",
+          cases: "Cas déclarés, deux quartiers",
+          rows: {
+            none: "Aucune action",
+            water: "Traiter l’eau dans les deux quartiers",
+            contact: "Réduire les contacts dans les deux quartiers",
+            compare: "Traiter l’eau dans le quartier A seulement",
+          },
+        },
+      },
+      twins: {
+        title: "Deux épidémies jumelles",
+        intro:
+          "Voici les deux épidémies possibles, sans le hasard des déclarations, dans le quartier A. Choisissez une action, à partir de la semaine 10.",
+        label: "Action",
+        choices: { none: "Aucune", water: "Traiter l’eau", contact: "Réduire les contacts" },
+        legend: { water: "Épidémie « eau »", contact: "Épidémie « contact »" },
+        summary:
+          "Sur 30 semaines, il reste {eau} % des cas dans l’épidémie « eau » et {contact} % dans l’épidémie « contact ».",
+        summaryNone: "Sans action, l’écart entre les deux courbes ne dépasse jamais 2,2 % du pic.",
+      },
+      study: {
+        title: "Ce que montrent 100 épidémies simulées",
+        intro:
+          "Une seule épidémie ne prouve rien. J’ai donc refait l’estimation sur 100 jeux de données pour chaque épidémie. Le tableau donne les bornes médianes de l’intervalle à 90 % pour la part de l’eau.",
+        columns: [
+          "Ce que l’on observe",
+          "Épidémie « eau » (vraie part : 89 %)",
+          "Épidémie « contact » (vraie part : 14 %)",
+        ],
+        rows: [
+          ["Les 9 premières semaines", "10 à 97 %", "9 à 97 %"],
+          ["13 semaines, sans rien faire", "9 à 97 %", "8 à 96 %"],
+          ["Toute l’épidémie (30 semaines), sans rien faire", "12 à 98 %", "6 à 96 %"],
+          ["13 semaines, eau traitée dans les deux quartiers", "66 à 98 %", "7 à 55 %"],
+          ["13 semaines, contacts réduits dans les deux quartiers", "76 à 97 %", "7 à 28 %"],
+          ["13 semaines, eau traitée dans un seul quartier", "69 à 98 %", "10 à 49 %"],
+        ],
+        conclusion:
+          "attendre n’apprend presque rien ; agir renseigne, même quand l’action échoue. Comparer deux quartiers n’apporte ici qu’un petit gain. Selon les lignes, l’intervalle contient la vraie part pour 77 à 100 jeux de données sur 100 : une estimation peut donc se tromper, surtout quand la vraie part est loin de ce qui semblait probable au départ.",
+      },
+      how: {
+        title: "Comment ça marche ?",
+        items: [
+          "Le modèle suit trois quantités : la part des personnes réceptives, la part des personnes infectées, et la quantité de bactéries dans l’eau. Une personne infectée le reste 4 jours en moyenne.",
+          "Au début, les cas croissent à une vitesse $*λ*$ qui vérifie $*λ* + *γ* = *β*_{I} + *β*_{W} *ξ* / (*ξ* + *λ*)$. $*β*_{I}$ mesure la transmission par contact, $*β*_{W}$ la transmission par l’eau, $*γ*$ la vitesse de guérison et $*ξ*$ la vitesse de disparition des bactéries dans l’eau.",
+          "C’est une seule équation pour plusieurs inconnues. Une forte transmission par l’eau et une forte transmission par contact peuvent donner la même croissance : la courbe seule ne permet pas de trancher.",
+          "Une action change un seul terme de l’équation. Si l’on réduit de 80 % la transmission par l’eau, l’épidémie « eau » recule, alors que l’épidémie « contact » continue de croître. C’est cette réponse qui renseigne.",
+          "Pour estimer la part de l’eau, l’ordinateur essaie des centaines de milliers de combinaisons de paramètres et garde surtout celles qui reproduisent bien les cas observés. C’est une estimation bayésienne, par une méthode de Monte-Carlo.",
+        ],
+      },
+      assumptions: {
+        title: "Hypothèses",
+        text: "Les habitants d’un quartier se mélangent uniformément, et les deux quartiers n’ont pas d’échanges. Les aliments contaminés ne sont pas représentés à part. Personne n’est immunisé ni vacciné au départ. La pluie, les saisons et les changements de comportement ne sont pas représentés. L’effet de l’action et la durée de l’infection sont supposés connus. Les paramètres sont choisis pour l’exemple ; ils ne décrivent pas une épidémie réelle.",
+      },
+      tryThis: {
+        title: "À essayer",
+        show: "Voir l’explication",
+        items: {
+          water: {
+            question: "Avec la graine 2026, traitez l’eau dans les deux quartiers. Que devient l’intervalle ?",
+            answer:
+              "il passe de 6 à 96 % avant la décision, à 67 à 94 % après. En agissant, vous avez aussi mesuré.",
+          },
+          contact: {
+            question: "Gardez la graine 2026, mais réduisez les contacts. Était-ce un bon choix ?",
+            answer:
+              "non, les cas continuent d’augmenter. Mais l’intervalle se resserre quand même, de 78 à 99 % : une action qui échoue renseigne aussi sur la cause.",
+          },
+          compare: {
+            question: "Traiter l’eau dans un seul quartier donne-t-il une bien meilleure estimation ?",
+            answer:
+              "non, seulement un peu, et le quartier B paie cette comparaison. Dans l’épidémie « eau », on compte en moyenne 2 851 cas déclarés de la semaine 10 à la semaine 13, contre 324 si l’on traite les deux quartiers. En situation réelle, l’eau potable est due à tous : comparer n’a de sens que si l’on ne peut pas tout traiter le même jour.",
+          },
+          london: {
+            question:
+              "À Londres, en 1854, on a retiré la poignée d’une pompe et le choléra a reculé. Est-ce une preuve ?",
+            answer:
+              "pas à elle seule. Un exposé lu en 1867 montre que les cas mortels diminuaient déjà depuis plusieurs jours quand la pompe a été fermée. Une baisse après une action peut avoir une autre cause ; notre modèle, lui, suppose que rien d’autre ne change.",
+          },
+        },
+      },
+      sources: [
+        {
+          text: "J. H. Tien et D. J. D. Earn, « Multiple Transmission Pathways and Disease Dynamics in a Waterborne Pathogen Model », *Bulletin of Mathematical Biology*, vol. 72, p. 1506-1533, 2010",
+          href: "https://doi.org/10.1007/s11538-010-9507-6",
+          english: true,
+        },
+        {
+          text: "M. C. Eisenberg, S. L. Robertson et J. H. Tien, « Identifiability and estimation of multiple transmission pathways in cholera and waterborne disease », *Journal of Theoretical Biology*, vol. 324, p. 84-102, 2013",
+          href: "https://doi.org/10.1016/j.jtbi.2012.12.021",
+          english: true,
+        },
+        {
+          text: "C. Hameni Nkwayep, R. Glèlè Kakaï et S. Bowong, « Prediction and control of cholera outbreak: Study case of Cameroon », *Infectious Disease Modelling*, vol. 9, p. 892-925, 2024",
+          href: "https://doi.org/10.1016/j.idm.2024.04.009",
+          english: true,
+        },
+        {
+          text: "J. Goodman et J. Weare, « Ensemble samplers with affine invariance », *Communications in Applied Mathematics and Computational Science*, vol. 5, p. 65-80, 2010",
+          href: "https://doi.org/10.2140/camcos.2010.5.65",
+          english: true,
+        },
+        {
+          text: "« Remarks on the outbreak of cholera in Broad Street, Golden Square, London, 1854 », exposé lu le 6 mai 1867, *Transactions of the Epidemiological Society of London*, vol. 3, p. 99-104",
+          href: "https://johnsnow.matrix.msu.edu/work.php/id=15-78-82/",
+          english: true,
+        },
+        {
+          text: "Organisation mondiale de la Santé, « Choléra »",
+          href: "https://www.who.int/fr/news-room/fact-sheets/detail/cholera",
+          english: false,
+        },
+        {
+          text: "Code de référence en Python : dépôt cholera-water-or-contact",
+          href: "https://github.com/theblackmamba08/cholera-water-or-contact",
+          english: true,
+        },
+      ],
+    },
   },
 };
 

@@ -26,6 +26,8 @@ const experiments = [
   "en/physics/converging-lens.html",
   "fr/informatique/calculer-pi.html",
   "en/computing/estimating-pi.html",
+  "fr/informatique/cholera-eau-ou-contact.html",
+  "en/computing/cholera-water-or-contact.html",
 ];
 
 describe("pages exportées", () => {
@@ -62,6 +64,8 @@ describe("pages exportées", () => {
     "fr/physique/converging-lens.html",
     "en/computing/calculer-pi.html",
     "fr/informatique/estimating-pi.html",
+    "en/computing/cholera-eau-ou-contact.html",
+    "fr/informatique/cholera-water-or-contact.html",
     "index.html",
   ])("%s n’existe pas", (path) => {
     expect(existsSync(file(path))).toBe(false);
@@ -144,6 +148,9 @@ describe("code des simulations, chargé seulement sur sa page", () => {
   // Attributs propres à converging-lens/lens-figure.tsx et à estimating-pi/pi-figure.tsx.
   const lens = "data-lens-rays";
   const pi = "data-pi-points";
+  // Identifiant propre à cholera/cholera-demo.tsx ; message propre à cholera/estimate.ts (code du Worker).
+  const cholera = "cholera-aide-choix";
+  const estimate = "Estimation inachevée";
 
   it.each([
     "fr.html",
@@ -163,6 +170,8 @@ describe("code des simulations, chargé seulement sur sa page", () => {
     expect(scripts(path)).not.toContain(number);
     expect(scripts(path)).not.toContain(lens);
     expect(scripts(path)).not.toContain(pi);
+    expect(scripts(path)).not.toContain(cholera);
+    expect(scripts(path)).not.toContain(estimate);
   });
 
   it.each(experiments)("%s : le sien seulement", (path) => {
@@ -170,16 +179,26 @@ describe("code des simulations, chargé seulement sur sa page", () => {
     expect(scripts(path).includes(cradle)).toBe(/pendule|cradle/.test(path));
     expect(scripts(path).includes(threeSat)).toBe(path.includes("3-sat"));
     expect(scripts(path).includes(threeSat)).toBe(path.includes("3-sat"));
-    // π reprend le générateur de 3-SAT (SplitMix64), pas son solveur.
-    expect(solver.test(scripts(path))).toBe(/3-sat|-pi/.test(path));
+    // π et le choléra reprennent le générateur de 3-SAT (SplitMix64), pas son solveur.
+    expect(solver.test(scripts(path))).toBe(/3-sat|-pi|cholera/.test(path));
     expect(refraction.test(scripts(path))).toBe(path.includes("refraction"));
     expect(scripts(path).includes(number)).toBe(/nombre|number/.test(path));
     expect(scripts(path).includes(lens)).toBe(/lentille|lens/.test(path));
     expect(scripts(path).includes(pi)).toBe(/-pi/.test(path));
+    expect(scripts(path).includes(cholera)).toBe(path.includes("cholera"));
+    // L'estimation n'est que dans le Worker, chargé à la demande.
+    expect(scripts(path)).not.toContain(estimate);
   });
 
   it.each(experiments)("%s : réglages et résultats déjà dans le HTML, sans JavaScript", (path) => {
-    expect(read(path)).toMatch(/-pi/.test(path) ? /<input[^>]*inputMode="numeric"/ : /3-sat|nombre|number/.test(path) ? /<select/ : /<input[^>]*type="range"/);
+    const control = /-pi/.test(path)
+      ? /<input[^>]*inputMode="numeric"/
+      : /cholera/.test(path)
+        ? /<input[^>]*type="radio"/
+        : /3-sat|nombre|number/.test(path)
+          ? /<select/
+          : /<input[^>]*type="range"/;
+    expect(read(path)).toMatch(control);
     expect(read(path)).toMatch(/<svg[^>]*role="img"/);
   });
 });
@@ -327,6 +346,65 @@ describe("suite de la série : le gabarit, dans l’ordre, sans JavaScript", () 
   });
 });
 
+describe("expérience du choléra : le gabarit, dans l’ordre, sans JavaScript", () => {
+  it.each([
+    ["fr/informatique/cholera-eau-ou-contact.html", fr],
+    ["en/computing/cholera-water-or-contact.html", en],
+  ] as const)("%s", (path, messages) => {
+    const html = read(path);
+    const t = messages.demos.cholera;
+    const order = [
+      t.title,
+      t.subtitle,
+      t.intro,
+      t.notice,
+      t.decide.title,
+      t.decide.question,
+      t.buttons.run,
+      t.figure.title,
+      t.know.title,
+      t.know.empty,
+      t.twins.title,
+      t.twins.label,
+      t.study.title,
+      t.how.title,
+      t.assumptions.title,
+      t.tryThis.title,
+      messages.experiment.sources,
+      messages.experiment.portfolio,
+    ].map((text) => html.indexOf(`>${text}</`));
+    expect(order).not.toContain(-1);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+  });
+
+  it.each([
+    ["fr/informatique/cholera-eau-ou-contact.html", fr],
+    ["en/computing/cholera-water-or-contact.html", en],
+  ] as const)("%s : rien d’estimé, l’épidémie cachée absente", (path, messages) => {
+    const html = read(path);
+    const { know } = messages.demos.cholera;
+    // Le DOM, sans les données des scripts : aucune révélation, aucun tableau des cas moyens.
+    const dom = html.replace(/<script[\s\S]*?<\/script>/g, "");
+    expect(dom).not.toContain("data-result");
+    for (const secret of [know.revealed.water, know.revealed.contact, know.table.caption]) expect(dom).not.toContain(secret);
+    // Les textes passés au composant contiennent les deux révélations, autant de fois l'une que l'autre :
+    // ils ne disent pas laquelle est la bonne.
+    const count = (value: string) => html.split(value).length - 1;
+    expect(count(know.revealed.water)).toBe(count(know.revealed.contact));
+  });
+
+  // Turbopack démarre le Worker par un fichier du site, auquel la page donne la liste de ses morceaux.
+  it("le Web Worker et son code sont des fichiers du site", () => {
+    const page = scripts("fr/informatique/cholera-eau-ou-contact.html");
+    const [, entry, list] = page.match(/"(static\/chunks\/turbopack-worker-[\w.~-]+\.js)",(\[[^\]]*\])/) ?? [];
+    const chunks: string[] = JSON.parse(list ?? "[]");
+    expect(chunks.length).toBeGreaterThan(0);
+    for (const chunk of [entry, ...chunks]) expect(existsSync(file(`_next/${chunk}`)), chunk).toBe(true);
+    expect(chunks.map((chunk) => read(`_next/${chunk}`)).join("\n")).toContain("Estimation inachevée");
+    expect(read(`_next/${entry}`)).not.toContain("blob:");
+  });
+});
+
 describe("sous-ensemble grec de JetBrains Mono", () => {
   // π, dans les titres et le texte courant, ne vient pas de JetBrains Mono : il n'appelle pas ce sous-ensemble.
   const greek = /[α-ορ-ωΑ-Ω]/;
@@ -340,7 +418,7 @@ describe("sous-ensemble grec de JetBrains Mono", () => {
 
   // Le navigateur ne télécharge une police que pour un caractère qu'elle seule contient.
   it("ne sert que sur les pages des expériences qui ont des lettres grecques", () => {
-    for (const path of pages) expect(greek.test(body(path)), path).toBe(/projectile|pendule|cradle|3-sat|fr\/physique\/lentille/.test(path));
+    for (const path of pages) expect(greek.test(body(path)), path).toBe(/projectile|pendule|cradle|3-sat|fr\/physique\/lentille|cholera/.test(path));
   });
 });
 
@@ -356,12 +434,12 @@ describe("images de partage", () => {
 
   it("il n’y en a pas d’autre", () => {
     const images = readdirSync(file("og/"), { recursive: true, encoding: "utf8" }).filter((name) => name.endsWith(".png"));
-    expect(images).toHaveLength(22);
+    expect(images).toHaveLength(24);
   });
 });
 
 describe("sitemap.xml et robots.txt", () => {
-  it("le sitemap liste les vingt-deux adresses, avec leurs équivalents", () => {
+  it("le sitemap liste les vingt-quatre adresses, avec leurs équivalents", () => {
     const xml = read("sitemap.xml");
     expect([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])).toEqual([
       "https://lab.cabrelfosso.com/fr",
@@ -386,8 +464,10 @@ describe("sitemap.xml et robots.txt", () => {
       "https://lab.cabrelfosso.com/en/computing/think-of-a-number",
       "https://lab.cabrelfosso.com/fr/informatique/calculer-pi",
       "https://lab.cabrelfosso.com/en/computing/estimating-pi",
+      "https://lab.cabrelfosso.com/fr/informatique/cholera-eau-ou-contact",
+      "https://lab.cabrelfosso.com/en/computing/cholera-water-or-contact",
     ]);
-    expect(xml.match(/<xhtml:link /g)).toHaveLength(66);
+    expect(xml.match(/<xhtml:link /g)).toHaveLength(72);
     expect(xml).toContain('hreflang="x-default" href="https://lab.cabrelfosso.com/fr/confidentialite"');
   });
 

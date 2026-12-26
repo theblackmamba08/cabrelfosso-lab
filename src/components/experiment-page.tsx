@@ -1,3 +1,5 @@
+import { CholeraDemoLazy } from "@/demos/cholera/cholera-demo-lazy";
+import { CholeraStudy } from "@/demos/cholera/study-table";
 import { CradleLaws, LawText } from "@/demos/newtons-cradle/cradle-laws";
 import { NewtonsCradleDemoLazy } from "@/demos/newtons-cradle/newtons-cradle-demo-lazy";
 import { ProjectileDemoLazy } from "@/demos/projectile/projectile-demo-lazy";
@@ -49,6 +51,10 @@ function Simulation({ demo, locale, t }: { demo: PublishedDemo; locale: Locale; 
       <EstimatingPiDemoLazy locale={locale} texts={{ buttons, seed, results, empty, maximum, note, legend, summary }} />
     );
   }
+  if (demo.id === "cholera") {
+    const { decide, seed, buttons, status, figure, know, twins } = t.demos.cholera;
+    return <CholeraDemoLazy locale={locale} texts={{ decide, seed, buttons, status, figure, know, twins }} />;
+  }
   if (demo.id === "think-of-a-number") {
     const { controls, instruction, buttons, question, counter, possibilities, history, end, contradiction, bar } =
       t.demos["think-of-a-number"];
@@ -69,9 +75,9 @@ function SourceText({ text }: { text: string }) {
 }
 
 /**
- * Page d'une expérience (cahier, section 3, gabarit ; textes des annexes C à F).
+ * Page d'une expérience (cahier, section 3, gabarit ; textes des annexes C à G).
  * TODO(Jospin): classe concernée (projectile, pendule, réfraction, lentille). La mention « Au programme de… » reste absente tant qu'elle manque.
- * TODO(Jospin): niveau concerné (3-SAT, nombre mystère, π). La mention « Niveau » reste absente tant qu'il manque.
+ * TODO(Jospin): niveau concerné (3-SAT, nombre mystère, π, choléra). La mention « Niveau » reste absente tant qu'il manque.
  */
 export function ExperimentPage({ locale, t, demo }: { locale: Locale; t: Messages; demo: PublishedDemo }) {
   const texts = t.demos[demo.id];
@@ -90,7 +96,14 @@ export function ExperimentPage({ locale, t, demo }: { locale: Locale; t: Message
           { label: title, href: localizedPath(demo.category, locale, demo.slugs) },
         ]}
       />
-      <PageHero title={title} subtitle={"subtitle" in texts ? texts.subtitle : undefined} intro={intro} />
+      <PageHero title={title} subtitle={"subtitle" in texts ? texts.subtitle : undefined} intro={intro}>
+        {/* Avertissement (annexe G) : juste sous l'introduction, visible sans action du visiteur. */}
+        {"notice" in texts && (
+          <p role="note" className="max-w-prose rounded-card border border-line bg-surface px-5 py-4 font-semibold">
+            {texts.notice}
+          </p>
+        )}
+      </PageHero>
 
       <Simulation demo={demo} locale={locale} t={t} />
 
@@ -98,6 +111,8 @@ export function ExperimentPage({ locale, t, demo }: { locale: Locale; t: Message
         {demo.id === "newtons-cradle" && <CradleLaws laws={t.demos["newtons-cradle"].laws} />}
 
         {threeSat && <ThreeSatTheory {...threeSat} />}
+
+        {demo.id === "cholera" && <CholeraStudy study={t.demos.cholera.study} />}
 
         {"how" in texts && <HowItWorks how={texts.how} />}
 

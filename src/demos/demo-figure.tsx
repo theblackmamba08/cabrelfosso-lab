@@ -30,6 +30,7 @@ const figures: Record<PublishedDemo["id"], () => React.ReactNode> = {
   "think-of-a-number": ThinkOfANumber,
   "converging-lens": ConvergingLens,
   "estimating-pi": EstimatingPi,
+  cholera: Cholera,
 };
 
 /**
@@ -186,6 +187,28 @@ function EstimatingPi() {
       {outside.map(([x, y]) => (
         <path key={`${x}-${y}`} d={`M${x - 4} ${y - 4}L${x + 4} ${y + 4}M${x + 4} ${y - 4}L${x - 4} ${y + 4}`} stroke="var(--ink)" strokeWidth="2" />
       ))}
+    </>
+  );
+}
+
+/**
+ * Choléra : une goutte d'eau et deux personnes reliées, les deux voies de transmission. La goutte
+ * est un cercle de rayon 30 (centre 84, 74) prolongé jusqu'à sa pointe (84, 14).
+ */
+function Cholera() {
+  return (
+    <>
+      <path
+        d="M84 14C84 14 54 50 54 74A30 30 0 0 0 114 74C114 50 84 14 84 14Z"
+        fill="var(--accent-soft)"
+        stroke="var(--accent)"
+        strokeWidth="2"
+      />
+      <path d="M70 80A16 16 0 0 0 86 94" stroke="var(--accent)" strokeWidth="2" />
+      <line x1="118" y1="62" x2="146" y2="50" stroke="var(--line)" strokeWidth="2" strokeDasharray="3 5" />
+      <line x1="156" y1="46" x2="190" y2="86" stroke="var(--ink-muted)" strokeWidth="2" />
+      <circle cx="156" cy="46" r="10" fill="var(--accent)" />
+      <circle cx="190" cy="86" r="10" fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth="2" />
     </>
   );
 }

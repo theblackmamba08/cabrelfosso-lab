@@ -29,7 +29,11 @@ describe("DemoFigure (cartes des expériences)", () => {
     const [lens, pi] = (["converging-lens", "estimating-pi"] as const).map((id) =>
       renderToStaticMarkup(<DemoFigure id={id} />),
     );
-    expect(new Set([projectile, cradle, threeSat, refraction, number, lens, pi]).size).toBe(7);
+    const cholera = renderToStaticMarkup(<DemoFigure id="cholera" />);
+    expect(new Set([projectile, cradle, threeSat, refraction, number, lens, pi, cholera]).size).toBe(8);
+    // Le choléra : une goutte, deux points reliés.
+    expect(cholera.match(/<circle /g)).toHaveLength(2);
+    expect(cholera).toMatch(/<path d="M84 14/);
     // La lentille : un objet et son image renversée, des rayons.
     expect(lens.match(/<line /g)!.length).toBeGreaterThanOrEqual(5);
     // π : un carré, un quart de disque, des points dedans et dehors.

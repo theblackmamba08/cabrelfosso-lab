@@ -46,6 +46,12 @@ export const demos = [
     slugs: { fr: "calculer-pi", en: "estimating-pi" },
     published: true,
   },
+  {
+    id: "cholera",
+    category: "computing",
+    slugs: { fr: "cholera-eau-ou-contact", en: "cholera-water-or-contact" },
+    published: true,
+  },
 ] as const satisfies readonly DemoEntry[];
 
 export type Demo = (typeof demos)[number];

@@ -3,7 +3,7 @@ import { locales } from "@/i18n/config";
 import { demos, demosOf, findPublishedDemo, publishedDemos } from "./registry";
 
 describe("registre des démos", () => {
-  it("publie les sept expériences, dans l’ordre", () => {
+  it("publie les huit expériences, dans l’ordre", () => {
     expect(publishedDemos.map((demo) => demo.id)).toEqual([
       "projectile",
       "newtons-cradle",
@@ -12,6 +12,7 @@ describe("registre des démos", () => {
       "think-of-a-number",
       "converging-lens",
       "estimating-pi",
+      "cholera",
     ]);
   });
 
@@ -24,6 +25,7 @@ describe("registre des démos", () => {
       { fr: "pensez-a-un-nombre", en: "think-of-a-number" },
       { fr: "lentille-convergente", en: "converging-lens" },
       { fr: "calculer-pi", en: "estimating-pi" },
+      { fr: "cholera-eau-ou-contact", en: "cholera-water-or-contact" },
     ]);
   });
 
@@ -40,8 +42,8 @@ describe("demosOf (expériences publiées d'une catégorie)", () => {
     expect(demosOf("physics").map((demo) => demo.id)).toEqual(["projectile", "newtons-cradle", "refraction", "converging-lens"]);
   });
 
-  it("donne les trois expériences d'informatique", () => {
-    expect(demosOf("computing").map((demo) => demo.id)).toEqual(["three-sat", "think-of-a-number", "estimating-pi"]);
+  it("donne les quatre expériences d'informatique", () => {
+    expect(demosOf("computing").map((demo) => demo.id)).toEqual(["three-sat", "think-of-a-number", "estimating-pi", "cholera"]);
   });
 
   it("ignore une expérience non publiée ou d'une autre catégorie", () => {
@@ -63,6 +65,8 @@ describe("findPublishedDemo", () => {
     expect(findPublishedDemo("en", "think-of-a-number")?.id).toBe("think-of-a-number");
     expect(findPublishedDemo("fr", "lentille-convergente")?.id).toBe("converging-lens");
     expect(findPublishedDemo("en", "estimating-pi")?.id).toBe("estimating-pi");
+    expect(findPublishedDemo("fr", "cholera-eau-ou-contact")?.id).toBe("cholera");
+    expect(findPublishedDemo("en", "cholera-water-or-contact")?.id).toBe("cholera");
   });
 
   it("ignore le nom d'une démo dans l'autre langue", () => {

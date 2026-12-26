@@ -36,8 +36,8 @@ const experimentLinks = (locale: "fr" | "en", category: "physics" | "computing" 
       ],
     },
     computing: {
-      fr: ["/fr/informatique/transition-de-phase-3-sat", "/fr/informatique/pensez-a-un-nombre", "/fr/informatique/calculer-pi"],
-      en: ["/en/computing/3-sat-phase-transition", "/en/computing/think-of-a-number", "/en/computing/estimating-pi"],
+      fr: ["/fr/informatique/transition-de-phase-3-sat", "/fr/informatique/pensez-a-un-nombre", "/fr/informatique/calculer-pi", "/fr/informatique/cholera-eau-ou-contact"],
+      en: ["/en/computing/3-sat-phase-transition", "/en/computing/think-of-a-number", "/en/computing/estimating-pi", "/en/computing/cholera-water-or-contact"],
     },
   };
   return paths[category][locale].map((path) => [path, open]);
@@ -149,7 +149,7 @@ describe.each(["fr", "en"] as const)("pages d’expérience (%s)", (locale) => {
   it.each(demos)("$id : explications repliables, aucune mention de programme", (demo) => {
     const html = renderToStaticMarkup(<ExperimentPage locale={locale} t={t} demo={demo} />);
     const explanations = html.slice(html.indexOf(`id="a-essayer"`));
-    expect(explanations.match(/<details/g)).toHaveLength(3);
+    expect(explanations.match(/<details/g)).toHaveLength(Object.keys(t.demos[demo.id].tryThis.items).length);
     expect(html).not.toMatch(/<details[^>]* open/);
     expect(html).not.toMatch(/TODO|Au programme|curriculum|Niveau|Level:/);
     expect(links(html)).toContainEqual([`https://cabrelfosso.com/${locale}`, t.experiment.portfolio]);
@@ -218,6 +218,37 @@ describe.each(["fr", "en"] as const)("page de π (%s)", (locale) => {
   });
 });
 
+describe.each(["fr", "en"] as const)("page du choléra (%s)", (locale) => {
+  const texts = messages[locale].demos.cholera;
+  const html = renderToStaticMarkup(<ExperimentPage locale={locale} t={messages[locale]} demo={demos[7]} />);
+  const escaped = (value: string) => value.replace(/'/g, "&#x27;").replace(/"/g, "&quot;");
+
+  it("affiche l’avertissement juste sous l’introduction, sans action du visiteur", () => {
+    const [intro, notice] = [escaped(texts.intro), `role="note"`].map((part) => html.indexOf(part));
+    expect(intro).toBeGreaterThan(html.indexOf(`>${escaped(texts.subtitle)}</p>`));
+    expect(notice).toBeGreaterThan(intro);
+    expect(html.slice(notice)).toMatch(new RegExp(`^role="note"[^>]*>${escaped(texts.notice)}</p>`));
+    expect(html.indexOf("</header>")).toBeGreaterThan(notice);
+  });
+
+  it("donne le tableau des 100 épidémies avant « Comment ça marche ? », avec caption et en-têtes", () => {
+    const [study, how] = [`${texts.study.title}</h2>`, `${escaped(texts.how.title)}</h2>`].map((part) => html.indexOf(part));
+    expect(study).toBeGreaterThan(0);
+    expect(how).toBeGreaterThan(study);
+    const table = html.match(/<table[^>]*>[^]*?<\/table>/)![0];
+    expect(table).toMatch(/<caption[^>]*>[^<]+<\/caption>/);
+    expect(table.match(/scope="col"/g)).toHaveLength(3);
+    expect(table.match(/scope="row"/g)).toHaveLength(6);
+    expect(text(html)).toContain(texts.study.rows[3][1]);
+  });
+
+  it("met les indices des formules en forme", () => {
+    expect(html).toContain("<i>β</i><sub>I</sub>");
+    expect(html).toContain("<i>β</i><sub>W</sub>");
+    expect(text(html)).not.toMatch(/[$*]/);
+  });
+});
+
 describe.each(["fr", "en"] as const)("accueil (%s)", (locale) => {
   const t = messages[locale].home;
   const html = renderToStaticMarkup(<HomePage locale={locale} t={messages[locale]} />);
@@ -242,6 +273,7 @@ describe.each(["fr", "en"] as const)("accueil (%s)", (locale) => {
       `h3 ${messages[locale].demos["three-sat"].card.title}`,
       `h3 ${messages[locale].demos["think-of-a-number"].card.title}`,
       `h3 ${messages[locale].demos["estimating-pi"].card.title}`,
+      `h3 ${messages[locale].demos.cholera.card.title}`,
       `h2 ${t.how.title}`,
       `h3 ${t.how.steps.adjust.title}`,
       `h3 ${t.how.steps.observe.title}`,

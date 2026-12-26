@@ -24,6 +24,7 @@ const menu = readable(between("### C.1 Menu", "### C.2"));
 const computingPages = readable(between("### D.1 Menu", "### D.2"));
 const discovery = readable(between("### E.1 Pages", "### E.2"));
 const discoveryMore = readable(between("### F.0 Cartes", "### F.1"));
+const choleraCard = readable(between("### G.0 Carte et fil d'Ariane", "### G.1"));
 
 describe.each([
   ["fr", fr, homeFr, privacyFr],
@@ -37,7 +38,7 @@ describe.each([
   const { experiment, computing, physics } = messages;
   const { computing: computingEntry, ...nav } = messages.nav;
   const { computing: computingSection, ...homeTexts } = messages.home;
-  const { "three-sat": threeSat, refraction, "think-of-a-number": number, "converging-lens": lens, "estimating-pi": pi, ...mechanics } = messages.demos;
+  const { "three-sat": threeSat, refraction, "think-of-a-number": number, "converging-lens": lens, "estimating-pi": pi, cholera, ...mechanics } = messages.demos;
   it.each(strings({ nav, physics, experiment }))("menu et page Physique : %s", (_path, value) => {
     expect(menu).toContain(plain(value).trim());
   });
@@ -67,6 +68,15 @@ describe.each([
     const trail = (category: string, title: string) => plain([messages.site.name, category, title].join(" › "));
     expect(discoveryMore).toContain(trail(physics.title, lens.title));
     expect(discoveryMore).toContain(trail(computing.title, pi.title));
+  });
+
+  it.each(strings(cholera.card))("choléra (G.0) : %s", (_path, value) => {
+    expect(choleraCard).toContain(plain(value));
+  });
+
+  it("fil d’Ariane du choléra (G.0)", () => {
+    const trail = [messages.site.name, computing.title, cholera.title].join(" › ");
+    expect(choleraCard).toContain(plain(trail));
   });
 
   it.each(strings(homeTexts))("accueil : %s", (_path, value) => {
