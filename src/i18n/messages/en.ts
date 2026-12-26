@@ -910,6 +910,192 @@ const en: Messages = {
         },
       ],
     },
+    cholera: {
+      card: {
+        title: "Cholera: water or contact?",
+        text: "A simulated outbreak begins. Treat the water or reduce contact? Decide, then find out what the numbers were hiding.",
+      },
+      metaTitle: "Cholera: water or contact? — The Lab",
+      metaDescription:
+        "Interactive simulation of a cholera outbreak: act on water or on contact, and see what the data can really tell you.",
+      title: "Cholera: water or contact?",
+      subtitle: "Two nearly identical outbreaks, two opposite responses",
+      intro:
+        "Cholera spreads mainly through contaminated water and food. Models also distinguish a more direct, person-to-person route, called “contact” here. Two outbreaks can produce almost the same curve and still call for different actions. You have to decide without knowing which one you are facing.",
+      notice:
+        "Simulated data. This experiment does not forecast any real outbreak and is no substitute for advice from health authorities.",
+      decide: {
+        title: "Decide",
+        situation:
+          "You have been following two districts of 100,000 people for 9 weeks. Cholera is spreading in both. Is it mostly through water, or mostly through contact? You don’t know.",
+        question: "What do you do from week 10 onwards?",
+        choices: {
+          water: "Treat the water in both districts",
+          contact: "Reduce contact in both districts",
+          compare: "Treat the water in district A only, to compare",
+        },
+        help: "In this simulation, an action removes 80% of the transmission it targets.",
+      },
+      seed: {
+        label: "Random seed",
+        help: "Same seed, same outbreak: you can rerun exactly the same experiment.",
+        error: "Enter a whole number from 1 to 999,999.",
+      },
+      buttons: {
+        run: "See the next 4 weeks",
+        stop: "Stop",
+        next: "New outbreak",
+      },
+      status: {
+        progress: "Calculating: {percent}%",
+        stopped: "Calculation stopped.",
+        done: "Calculation complete.",
+      },
+      figure: {
+        title: "Reported cases per week",
+        xAxis: "Week",
+        yAxis: "Reported cases",
+        legend: { a: "District A", b: "District B", action: "Start of the action" },
+        summary: "Week {week}: {a} reported cases in district A, {b} in district B.",
+      },
+      know: {
+        title: "What do you know now?",
+        empty: "Make a choice to see what the data can tell you.",
+        bars: {
+          title: "Share of transmission through water, estimated from the cases",
+          before: "Before your decision (9 weeks)",
+          after: "After your decision (13 weeks)",
+          value: "between {low}% and {high}%, central value {middle}%",
+        },
+        explanation:
+          "Each bar is a 90% interval: according to the model, there is a 90% chance that the true share lies inside it.",
+        during: "Reported cases from week 10 to week 13: {a} in district A, {b} in district B.",
+        reveal: "Reveal the outbreak",
+        revealed: {
+          water: "This was the “water” outbreak: 89% of transmission went through water.",
+          contact: "This was the “contact” outbreak: only 14% of transmission went through water.",
+        },
+        table: {
+          caption: "On average, for this outbreak, from week 10 to week 13",
+          decision: "Decision",
+          cases: "Reported cases, both districts",
+          rows: {
+            none: "No action",
+            water: "Treat the water in both districts",
+            contact: "Reduce contact in both districts",
+            compare: "Treat the water in district A only",
+          },
+        },
+      },
+      twins: {
+        title: "Twin outbreaks",
+        intro:
+          "Here are the two possible outbreaks in district A, without the randomness of reporting. Choose an action, starting in week 10.",
+        label: "Action",
+        choices: { none: "None", water: "Treat the water", contact: "Reduce contact" },
+        legend: { water: "“Water” outbreak", contact: "“Contact” outbreak" },
+        summary:
+          "Over 30 weeks, {water}% of the cases remain in the “water” outbreak and {contact}% in the “contact” outbreak.",
+        summaryNone: "Without action, the gap between the two curves never exceeds 2.2% of the peak.",
+      },
+      study: {
+        title: "What 100 simulated outbreaks show",
+        intro:
+          "A single outbreak proves nothing, so I repeated the estimate on 100 data sets for each outbreak. The table gives the median bounds of the 90% interval for the share of water.",
+        columns: [
+          "What is observed",
+          "“Water” outbreak (true share: 89%)",
+          "“Contact” outbreak (true share: 14%)",
+        ],
+        rows: [
+          ["The first 9 weeks", "10–97%", "9–97%"],
+          ["13 weeks, doing nothing", "9–97%", "8–96%"],
+          ["The whole outbreak (30 weeks), doing nothing", "12–98%", "6–96%"],
+          ["13 weeks, water treated in both districts", "66–98%", "7–55%"],
+          ["13 weeks, contact reduced in both districts", "76–97%", "7–28%"],
+          ["13 weeks, water treated in one district only", "69–98%", "10–49%"],
+        ],
+        conclusion:
+          "waiting teaches almost nothing; acting does, even when the action fails. Comparing two districts brings only a small gain here. Depending on the row, the interval contains the true share for 77 to 100 data sets out of 100, so an estimate can be wrong, especially when the true share is far from what seemed likely at the start.",
+      },
+      how: {
+        title: "How does it work?",
+        items: [
+          "The model follows three quantities: the share of people who can still be infected, the share who are infected, and the amount of bacteria in the water. An infection lasts 4 days on average.",
+          "Early on, cases grow at a rate $*λ*$ given by $*λ* + *γ* = *β*_{I} + *β*_{W} *ξ* / (*ξ* + *λ*)$. $*β*_{I}$ measures transmission through contact, $*β*_{W}$ transmission through water, $*γ*$ the recovery rate, and $*ξ*$ how fast bacteria disappear from the water.",
+          "That is one equation for several unknowns. Strong transmission through water and strong transmission through contact can produce the same growth, so the curve alone cannot settle the question.",
+          "An action changes a single term in the equation. If transmission through water falls by 80%, the “water” outbreak shrinks, while the “contact” outbreak keeps growing. That response is what tells them apart.",
+          "To estimate the share of water, the computer tries hundreds of thousands of parameter combinations and mostly keeps those that reproduce the observed cases well. This is Bayesian estimation, using a Monte Carlo method.",
+        ],
+      },
+      assumptions: {
+        title: "Assumptions",
+        text: "People within a district mix evenly, and the two districts do not mix with each other. Contaminated food is not modelled separately. Nobody is immune or vaccinated at the start. Rain, seasons and changes in behaviour are left out. The effect of the action and the length of an infection are assumed to be known. The parameters are chosen for illustration; they do not describe a real outbreak.",
+      },
+      tryThis: {
+        title: "Try this",
+        show: "Show the explanation",
+        items: {
+          water: {
+            question: "With seed 2026, treat the water in both districts. What happens to the interval?",
+            answer:
+              "it goes from 6–96% before the decision to 67–94% afterwards. By acting, you have also measured something.",
+          },
+          contact: {
+            question: "Keep seed 2026, but reduce contact instead. Was that a good choice?",
+            answer:
+              "no, cases keep rising. But the interval still narrows, to 78–99%: an action that fails also tells you something about the cause.",
+          },
+          compare: {
+            question: "Does treating the water in only one district give a much better estimate?",
+            answer:
+              "no, only slightly better, and district B pays for the comparison. In the “water” outbreak, there are on average 2,851 reported cases from week 10 to week 13, against 324 if both districts are treated. In real life, everyone is entitled to safe water: comparing only makes sense if you cannot treat everything on the same day.",
+          },
+          london: {
+            question: "In London in 1854, the handle of a pump was removed and cholera declined. Is that proof?",
+            answer:
+              "not on its own. A paper read in 1867 shows that fatal cases had already been falling for several days when the pump was closed. A decline after an action can have another cause; our model assumes that nothing else changes.",
+          },
+        },
+      },
+      sources: [
+        {
+          text: "J. H. Tien and D. J. D. Earn, “Multiple Transmission Pathways and Disease Dynamics in a Waterborne Pathogen Model”, *Bulletin of Mathematical Biology*, vol. 72, pp. 1506–1533, 2010",
+          href: "https://doi.org/10.1007/s11538-010-9507-6",
+          english: true,
+        },
+        {
+          text: "M. C. Eisenberg, S. L. Robertson and J. H. Tien, “Identifiability and estimation of multiple transmission pathways in cholera and waterborne disease”, *Journal of Theoretical Biology*, vol. 324, pp. 84–102, 2013",
+          href: "https://doi.org/10.1016/j.jtbi.2012.12.021",
+          english: true,
+        },
+        {
+          text: "C. Hameni Nkwayep, R. Glèlè Kakaï and S. Bowong, “Prediction and control of cholera outbreak: Study case of Cameroon”, *Infectious Disease Modelling*, vol. 9, pp. 892–925, 2024",
+          href: "https://doi.org/10.1016/j.idm.2024.04.009",
+          english: true,
+        },
+        {
+          text: "J. Goodman and J. Weare, “Ensemble samplers with affine invariance”, *Communications in Applied Mathematics and Computational Science*, vol. 5, pp. 65–80, 2010",
+          href: "https://doi.org/10.2140/camcos.2010.5.65",
+          english: true,
+        },
+        {
+          text: "“Remarks on the outbreak of cholera in Broad Street, Golden Square, London, 1854”, read on 6 May 1867, *Transactions of the Epidemiological Society of London*, vol. 3, pp. 99–104",
+          href: "https://johnsnow.matrix.msu.edu/work.php/id=15-78-82/",
+          english: true,
+        },
+        {
+          text: "World Health Organization, “Cholera”",
+          href: "https://www.who.int/news-room/fact-sheets/detail/cholera",
+          english: true,
+        },
+        {
+          text: "Reference code in Python: cholera-water-or-contact repository",
+          href: "https://github.com/theblackmamba08/cholera-water-or-contact",
+          english: true,
+        },
+      ],
+    },
   },
 };
 

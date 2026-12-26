@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { plainMath } from "@/demos/projectile/math";
 import { gravities } from "@/demos/projectile/physics";
-import { between, plain } from "@/test/cahier";
+import { between, plain, tableRows } from "@/test/cahier";
 import en from "./en";
 import fr from "./fr";
 
@@ -51,6 +51,10 @@ const lensSources = between("#### Pour aller plus loin — lentille", "**Affirma
 const piFr = between("#### π — français", "#### π — English");
 const piEn = between("#### π — English", "#### Valeurs de contrôle de π");
 const piSources = between("#### Pour aller plus loin — π", "**Affirmations et sources** (relecture");
+
+const choleraFr = between("#### Choléra — français", "#### Choléra — English");
+const choleraEn = between("#### Choléra — English", "#### Valeurs de contrôle du choléra");
+const choleraSources = between("#### Pour aller plus loin — choléra", "**Affirmations et sources** (relecture");
 
 /** Texte simple : un dollar entoure une formule, écrite dans la notation de MathText. */
 const simple = (value: string) => plain(plainMath(value.replaceAll("$", "")));
@@ -163,6 +167,88 @@ describe.each([
   });
 });
 
+describe.each([
+  [
+    "choléra, français",
+    fr.demos.cholera,
+    choleraFr,
+    {
+      intro: "**Introduction** : ",
+      notice: "**Avertissement** : ",
+      situation: "Situation : ",
+      question: "Question : ",
+      help: "Aide des choix : ",
+      explanation: "Explication : ",
+      during: "Cas pendant l'action : ",
+      twins: "Introduction : ",
+      none: "Résumé sans action : ",
+      study: "Introduction : ",
+      conclusion: "Conclusion : ",
+      assumptions: "**Hypothèses** : ",
+      answer: " — Explication : ",
+    },
+  ],
+  [
+    "choléra, anglais",
+    en.demos.cholera,
+    choleraEn,
+    {
+      intro: "**Intro**: ",
+      notice: "**Notice**: ",
+      situation: "Situation: ",
+      question: "Question: ",
+      help: "Help for the choices: ",
+      explanation: "Explanation: ",
+      during: "Cases during the action: ",
+      twins: "Intro: ",
+      none: "Summary without action: ",
+      study: "Intro: ",
+      conclusion: "Conclusion: ",
+      assumptions: "**Assumptions**: ",
+      answer: " — Explanation: ",
+    },
+  ],
+] as const)("%s : mot pour mot de l'annexe G", (_name, demo, annexe, labels) => {
+  it.each(own(demo))("%s", (_path, value) => {
+    expect(annexe).toContain(simple(value));
+  });
+
+  // Lignes entières : un texte tronqué dans le code ne passe pas.
+  it("les paragraphes et les questions sont entiers", () => {
+    const lines = annexe.split("\n").map((line) => line.trim().replace(/^(- |\d\. )/, ""));
+    const { decide, know, twins, study, how, assumptions, tryThis } = demo;
+    const entries: Array<readonly [string, string]> = [
+      [labels.intro, demo.intro],
+      [labels.notice, demo.notice],
+      [labels.situation, decide.situation],
+      [labels.question, decide.question],
+      [labels.help, decide.help],
+      [labels.explanation, know.explanation],
+      [labels.during, know.during],
+      [labels.twins, twins.intro],
+      [labels.none, twins.summaryNone],
+      [labels.study, study.intro],
+      [labels.conclusion, study.conclusion],
+      ...how.items.map((item) => ["", item] as const),
+      [labels.assumptions, assumptions.text],
+    ];
+    for (const [label, value] of entries) expect(lines).toContain(label + simple(value));
+    for (const { question, answer } of Object.values(tryThis.items)) {
+      expect(lines).toContain(simple(question) + labels.answer + simple(answer));
+    }
+  });
+
+  it("rien ne manque", () => {
+    expect(Object.keys(demo.decide.choices)).toHaveLength(3);
+    expect(demo.how.items).toHaveLength(5);
+    expect(Object.keys(demo.tryThis.items)).toHaveLength(4);
+    // Le tableau des 100 épidémies est celui du cahier, cellule par cellule.
+    const header = annexe.split("\n").find((line) => line.startsWith("| "))!;
+    expect(header.slice(2, -2).split(" | ")).toEqual(demo.study.columns.map(plain));
+    expect(tableRows(annexe)).toEqual(demo.study.rows.map((row) => row.map(plain)));
+  });
+});
+
 describe("pendule : rien ne manque", () => {
   it.each([
     ["français", fr, "Ec"],
@@ -196,12 +282,13 @@ describe("sources « Pour aller plus loin »", () => {
     ...fr.demos["think-of-a-number"].sources.map((source) => [source.text, source, numberSources] as const),
     ...fr.demos["converging-lens"].sources.map((source) => [source.text, source, lensSources] as const),
     ...fr.demos["estimating-pi"].sources.map((source) => [source.text, source, piSources] as const),
+    ...fr.demos.cholera.sources.map((source) => [source.text, source, choleraSources] as const),
   ])("français, mot pour mot : %s", (_text, source, annexe) => {
     const mention = source.english ? ` ${inEnglish}` : "";
     expect(annexe).toContain(`${plain(source.text)}${mention} → \`${source.href}\``);
   });
 
-  it("il y en a une pour le projectile, cinq pour le pendule, trois pour la réfraction, une pour le nombre mystère, deux pour la lentille et une pour π, dans les deux langues", () => {
+  it("il y en a une pour le projectile, cinq pour le pendule, trois pour la réfraction, une pour le nombre mystère, deux pour la lentille, une pour π et sept pour le choléra, dans les deux langues", () => {
     for (const messages of [fr, en]) {
       expect(messages.demos.projectile.sources).toHaveLength(1);
       expect(messages.demos["newtons-cradle"].sources).toHaveLength(5);
@@ -209,21 +296,24 @@ describe("sources « Pour aller plus loin »", () => {
       expect(messages.demos["think-of-a-number"].sources).toHaveLength(1);
       expect(messages.demos["converging-lens"].sources).toHaveLength(2);
       expect(messages.demos["estimating-pi"].sources).toHaveLength(1);
+      expect(messages.demos.cholera.sources).toHaveLength(7);
     }
   });
 
-  it("anglais : mêmes liens, sauf les pages Wikipédia anglaises ; aucune mention « (en anglais) »", () => {
+  it("anglais : mêmes liens, sauf les pages Wikipédia et OMS anglaises ; aucune mention « (en anglais) »", () => {
     const links = (messages: typeof fr) => Object.values(messages.demos).flatMap((demo) => demo.sources.map((s) => s.href));
     const english: Record<string, string> = {
       "https://fr.wikipedia.org/wiki/Coefficient_de_restitution": "https://en.wikipedia.org/wiki/Coefficient_of_restitution",
       "https://fr.wikipedia.org/wiki/Recherche_dichotomique": "https://en.wikipedia.org/wiki/Binary_search",
       "https://fr.wikipedia.org/wiki/M%C3%A9thode_de_Monte-Carlo": "https://en.wikipedia.org/wiki/Monte_Carlo_method",
+      "https://www.who.int/fr/news-room/fact-sheets/detail/cholera": "https://www.who.int/news-room/fact-sheets/detail/cholera",
     };
     expect(links(en)).toEqual(links(fr).map((href) => english[href] ?? href));
     expect(refractionSources).toContain("English (same links):");
     expect(lensSources).toContain("English (same links):");
     expect(cradleSources).toContain("https://en.wikipedia.org/wiki/Coefficient_of_restitution");
     expect(threeSatSources).toContain("English (same links):");
+    expect(choleraSources).toContain("English (same links, except the World Health Organization page):");
     expect(JSON.stringify(en.demos)).not.toContain("en anglais");
     expect(en.experiment.inEnglish).toBe("");
   });
@@ -255,6 +345,14 @@ describe("sources « Pour aller plus loin »", () => {
     ),
     ...en.demos["estimating-pi"].sources.map(
       ({ text, href }) => [text, piSources, `- ${plain(text)} → \`${href}\``] as const,
+    ),
+    ...en.demos.cholera.sources.map(
+      ({ text, href }) =>
+        [
+          text,
+          choleraSources.slice(choleraSources.indexOf("English (same links, except")),
+          `- ${plain(text)}${href.includes("who.int") ? ` → \`${href}\`` : ""}`,
+        ] as const,
     ),
   ])("anglais, mot pour mot : %s", (_text, annexe, line) => {
     expect(annexe.split("\n")).toContain(line);
