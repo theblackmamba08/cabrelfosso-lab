@@ -43,6 +43,8 @@ const pages = [
   ["/en/physics/converging-lens", "en", "The converging lens"],
   ["/fr/informatique/calculer-pi", "fr", "Calculer π avec le hasard"],
   ["/en/computing/estimating-pi", "en", "Estimating π by chance"],
+  ["/fr/informatique/cholera-eau-ou-contact", "fr", "Choléra : l’eau ou le contact ?"],
+  ["/en/computing/cholera-water-or-contact", "en", "Cholera: water or contact?"],
 ] as const;
 
 describe("racine", () => {
@@ -161,6 +163,8 @@ describe("adresses inconnues ou non publiées", () => {
     "/fr/informatique/think-of-a-number",
     "/fr/informatique/refraction",
     "/en/computing/calculer-pi",
+    "/en/computing/cholera-eau-ou-contact",
+    "/fr/informatique/cholera-water-or-contact",
     "/fr/physique/converging-lens",
     "/en/physics/pendule-de-newton",
     "/fr/physique/newtons-cradle",

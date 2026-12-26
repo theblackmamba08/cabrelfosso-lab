@@ -137,7 +137,7 @@ describe.each(["fr", "en"] as const)("expérience du choléra (%s)", (locale) =>
   it("graine invalide : message d'erreur relié au champ", () => {
     const html = view(locale, { seedText: "abc" });
     expect(html).toMatch(/aria-invalid="true"/);
-    expect(html).toContain('aria-describedby="cholera-erreur-graine cholera-aide-graine"');
+    expect(html).toContain('aria-describedby="cholera-erreur cholera-aide-graine"');
     expect(text(html).replace(/ /g, " ")).toContain(t.seed.error.replace(/ /g, " "));
   });
 

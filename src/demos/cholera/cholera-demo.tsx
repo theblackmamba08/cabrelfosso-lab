@@ -140,12 +140,12 @@ export function CholeraView({ locale, texts, state, seedText, cases, revealed, t
                 value={seedText}
                 disabled={busy}
                 aria-invalid={!seedValid || undefined}
-                aria-describedby={seedValid ? "cholera-aide-graine" : "cholera-erreur-graine cholera-aide-graine"}
+                aria-describedby={seedValid ? "cholera-aide-graine" : "cholera-erreur cholera-aide-graine"}
                 onChange={(event) => on.seed(event.currentTarget.value)}
                 className={fieldClassName}
               />
               {!seedValid && (
-                <p id="cholera-erreur-graine" className="mt-1 text-sm font-semibold">
+                <p id="cholera-erreur" className="mt-1 text-sm font-semibold">
                   {seedTexts.error}
                 </p>
               )}
