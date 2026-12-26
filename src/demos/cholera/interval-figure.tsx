@@ -57,10 +57,10 @@ export function IntervalFigure({
         ))}
       </ul>
       <svg
-        viewBox={`0 0 ${viewBox.width} 30`}
+        viewBox={`0 0 ${viewBox.width} 40`}
         aria-hidden="true"
         focusable="false"
-        className="-mt-3 h-auto w-full fill-ink-muted text-[22px] min-[480px]:text-[16px] lg:text-[13px]"
+        className="-mt-3 h-auto w-full fill-ink-muted text-[26px] min-[480px]:text-[16px] lg:text-[13px]"
       >
         {ticks.map((tick) => (
           <g key={tick}>

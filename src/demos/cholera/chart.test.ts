@@ -56,3 +56,9 @@ describe("épidémies jumelles sans action (annexe G)", () => {
     expect((100 * gapToPeak(water, contact)).toFixed(1)).toBe("2.2");
   });
 });
+
+describe("place des textes", () => {
+  it("le titre de l'axe vertical tient au-dessus de la zone de tracé, même en texte de 26 unités", () => {
+    expect(plot.top - 16 - 26).toBeGreaterThanOrEqual(0);
+  });
+});

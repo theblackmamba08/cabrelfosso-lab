@@ -54,9 +54,9 @@ export function LineChart({
       viewBox={`0 0 ${viewBox.width} ${viewBox.height}`}
       role="img"
       aria-label={label}
-      className="h-auto w-full fill-ink-muted text-[22px] min-[480px]:text-[16px] lg:text-[13px]"
+      className="h-auto w-full fill-ink-muted text-[26px] min-[480px]:text-[16px] lg:text-[13px]"
     >
-      <text x="0" y={plot.top - 18}>
+      <text x="0" y={plot.top - 16}>
         {yAxis}
       </text>
       {ticks.map((tick) => (

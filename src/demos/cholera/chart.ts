@@ -1,7 +1,7 @@
 import { decisionWeek } from "./model";
 
-/** Zone de tracé, dans le repère du SVG (viewBox 0 0 560 300), comme les graphiques de 3-SAT. */
-export const plot = { left: 72, top: 16, width: 468, height: 216 } as const;
+/** Zone de tracé, dans le repère du SVG (viewBox 0 0 560 300) ; au-dessus, la place du titre de l'axe vertical. */
+export const plot = { left: 84, top: 44, width: 456, height: 188 } as const;
 
 export const viewBox = { width: 560, height: 300 } as const;
 
