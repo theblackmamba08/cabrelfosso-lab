@@ -177,6 +177,38 @@ export class EnsembleSampler {
   }
 }
 
+/** Tours par tranche : le Worker annonce sa progression entre deux tranches. */
+export const chunkSteps = 100;
+
+/** Ce que demande le bouton : les cas observés avant et après la décision. */
+export type DecisionCases = { seed: number; action: ActionName; before: Cases; after: Cases };
+
+export type Estimates = { before: Interval; after: Interval };
+
+/**
+ * Les deux estimations d'une décision : « avant » (9 semaines, sans action), puis « après »
+ * (13 semaines, action choisie). `onProgress` reçoit un pourcentage entier après chaque tranche.
+ */
+export function estimateBoth(
+  { seed, action, before, after }: DecisionCases,
+  onProgress: (percent: number) => void,
+  settings: Sampling = sampling,
+): Estimates {
+  const jobs = [
+    [before, "none"],
+    [after, action],
+  ] as const;
+  const [first, second] = jobs.map(([cases, jobAction], index) => {
+    const sampler = new EnsembleSampler(cases, seed, jobAction, settings);
+    while (!sampler.done) {
+      sampler.advance(chunkSteps);
+      onProgress(Math.floor(((index + sampler.progress) / jobs.length) * 100));
+    }
+    return sampler.interval();
+  });
+  return { before: first, after: second };
+}
+
 /** Estimation complète, d'un seul tenant. */
 export function estimate(cases: Cases, seed: number, action: ActionName, settings: Sampling = sampling): Interval {
   const sampler = new EnsembleSampler(cases, seed, action, settings);
